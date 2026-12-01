@@ -44,6 +44,7 @@ button.primary{background:linear-gradient(180deg,#8a4d1d,#6e3a13);border-color:#
 button:disabled{opacity:.38;cursor:default}
 button.ghost{background:transparent}
 .btn-row{display:flex;gap:10px}
+.day-actions button{flex:1;min-width:0;font-size:14px;padding:13px 10px}
 .btn-row button{flex:1}
 .version-label{text-align:center;color:var(--sub);font-size:12px;margin:14px 0 0}
 .member-line{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:10px 12px;font-size:13.5px;line-height:1.7;margin:0 0 12px}
@@ -204,16 +205,17 @@ select:last-child{margin-bottom:0}
         <li><b>場面の絵</b>：集落の様子。残り日数で、夕景→夕闇→夜と変わります</li>
         <li><b>お知らせ（赤い枠）</b>：その日の状況。残り7日を切ると文面も変わります</li>
         <li><b>仲間の一言</b>：毎朝、誰かが状況に応じた一言を言います。ヒントでもあります</li>
+        <li><b>配分を変更／この配分で1日を終える</b>：左のボタンで今日の配分を開きます（もう一度押すと閉じます）。右のボタンで、今の配分のまま1日を終えます</li>
         <li><b>退治の日の見通し</b>：判定に関わる数字を、絵で見せるカードです。<b>備えと大義のせめぎ合い</b>（割合のバーと差）、<b>伝承値</b>（記録＋目撃者の積み上げ。目安は40と70）、<b>交渉の条件</b>（接点の目安と噂の上限に線）が入っています</li>
         <li><b>食料と絆</b>：見通しカードの一番下に小さく表示されます。食料は毎日3ずつ減り、0になると絆が傷つきます</li>
-        <li><b>今日の配分</b>：行動3つと担当を選ぶ場所。方針ボタンで一括入力もできます。配分は前日のものを引き継ぎます</li>
+        <li><b>今日の配分</b>：「配分を変更」を押すと、見通しの上に開きます。行動3つと担当を選ぶ場所で、方針ボタンで一括入力もできます。配分は前日のものを引き継ぐので、変えない日は開かずに1日を終えて構いません</li>
         <li><b>これまでの記録</b>：過去の出来事と、村にどう伝わったかの一覧です</li>
       </ol>
     </div>
     <div class="card">
       <h3>1日の流れ</h3>
       <ol class="help-list">
-        <li>配分を決める（行動3つ＋担当。担当は1人1つまで、得意な担当は効果+2）</li>
+        <li>配分を変えたい日は「配分を変更」を押して直す（行動3つ＋担当。担当は1人1つまで、得意な担当は効果+2）。変えない日はそのままでよい</li>
         <li>「この配分で1日を終える」を押す</li>
         <li>出来事が起きる。対応を選ぶ画面が出ることもあります（どちらにも得と損があります）</li>
         <li>「実際に起きたこと」と「村に伝わった話」を見比べる。歪んで伝わると、噂と大義が大きく育ちます</li>
@@ -245,6 +247,19 @@ select:last-child{margin-bottom:0}
     <div class="notice" id="notice-box"></div>
     <div class="member-line" id="member-line"></div>
     <div class="crisis-note" id="crisis-note" style="display:none"></div>
+
+    <div class="btn-row day-actions">
+      <button class="ghost" id="btn-alloc-toggle">配分を変更</button>
+      <button class="primary" id="btn-endday-quick">この配分で1日を終える</button>
+    </div>
+    <div class="card" id="alloc-card" style="display:none">
+      <h3>今日の配分（3つ選ぶ）</h3>
+      <p class="small">配分は前日のものを引き継ぎます。変えたい所だけ直してください。方針ボタンで一括で埋めることもできます。担当は1日に1つまで。得意な担当（<span class="spec-mark">得手</span>）だと効果が上がります。どの配分にも得と損があり、正解はありません。</p>
+      <div class="preset-row"><button class="ghost" data-preset="life">暮らし重視</button><button class="ghost" data-preset="prep">備え重視</button><button class="ghost" data-preset="legacy">残す重視</button></div>
+      <div id="slots"></div>
+      <button class="primary" id="btn-endday">この配分で1日を終える</button>
+      <p class="member-note" id="member-notes"></p>
+    </div>
 
     <div class="card">
       <h3>退治の日の見通し</h3>
@@ -289,15 +304,6 @@ select:last-child{margin-bottom:0}
       <div id="stats-village"></div>
       <div class="stat-group-title">村の動き</div>
       <div id="stats-village2"></div>
-    </div>
-
-    <div class="card">
-      <h3>今日の配分（3つ選ぶ）</h3>
-      <p class="small">配分は前日のものを引き継ぎます。変えたい所だけ直してください。方針ボタンで一括で埋めることもできます。担当は1日に1つまで。得意な担当（<span class="spec-mark">得手</span>）だと効果が上がります。どの配分にも得と損があり、正解はありません。</p>
-      <div class="preset-row"><button class="ghost" data-preset="life">暮らし重視</button><button class="ghost" data-preset="prep">備え重視</button><button class="ghost" data-preset="legacy">残す重視</button></div>
-      <div id="slots"></div>
-      <button class="primary" id="btn-endday">この配分で1日を終える</button>
-      <p class="member-note" id="member-notes"></p>
     </div>
 
     <div class="card">
@@ -569,8 +575,13 @@ function renderLog(){
     "実際：" + e.fact + "<br>伝聞：" + e.heard + (e.choice ? "<br>対応：" + e.choice : "") + "</div>").join("");
 }
 function sceneFor(day){ return day <= 10 ? "scene-early.jpg" : (day <= 20 ? "scene-mid.jpg" : "scene-late.jpg"); }
+function setAllocOpen(open){
+  $("alloc-card").style.display = open ? "block" : "none";
+  $("btn-alloc-toggle").textContent = open ? "配分を閉じる" : "配分を変更";
+}
 function renderGame(){
   ensureDayState();
+  setAllocOpen(false);
   $("scene-game").src = sceneFor(S.day);
   $("day-label").textContent = S.day + "日目";
   $("days-left").textContent = "退治まで あと" + (EP.days - S.day + 1) + "日";
@@ -610,7 +621,8 @@ function resolveDay(){
     const aId = $("action-" + i).value, mId = $("member-" + i).value;
     if(usedMembers.has(mId)){
       $("member-notes").innerHTML = '<span style="color:var(--danger);font-weight:700">同じ担当が重なっています。担当は1日に1つまでです。</span>';
-      window.scrollTo(0, document.body.scrollHeight);
+      setAllocOpen(true);
+      $("member-notes").scrollIntoView({block:"center"});
       return;
     }
     usedMembers.add(mId);
@@ -873,6 +885,8 @@ $("btn-continue").addEventListener("click", () => {
 $("btn-select-back").addEventListener("click", () => show("scr-title"));
 $("btn-ep-momotaro").addEventListener("click", () => { newGame(); renderGame(); show("scr-game"); });
 $("btn-endday").addEventListener("click", resolveDay);
+$("btn-endday-quick").addEventListener("click", resolveDay);
+$("btn-alloc-toggle").addEventListener("click", () => setAllocOpen($("alloc-card").style.display === "none"));
 document.querySelectorAll("[data-preset]").forEach(b => b.addEventListener("click", () => applyPreset(b.dataset.preset)));
 $("btn-nextday").addEventListener("click", () => {
   if(S.day > EP.days){ renderJudgment(); show("scr-judgment"); }
