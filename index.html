@@ -73,8 +73,8 @@ button.ghost{background:transparent}
 .notice{background:#3a2430;border:1px solid #6e3a4a;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.7;margin-bottom:12px;color:#f2d7cf}
 .scene-img{width:100%;aspect-ratio:5/2;object-fit:cover;display:block;border-radius:10px;border:1px solid var(--line);margin:0 0 12px}
 .stat-group-title{font-size:13px;color:var(--muted);margin:12px 0 6px;font-weight:700}
-#stats-village{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}
-#stats-village .stat .nm{width:42px}
+#stats-village,#stats-village2{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}
+#stats-village .stat .nm,#stats-village2 .stat .nm{width:42px}
 .stat{display:flex;align-items:center;gap:8px;margin:0 0 6px}
 .stat .nm{width:52px;font-size:13px;flex:none}
 .stat .bar{flex:1;height:10px;background:#171224;border-radius:5px;overflow:hidden;border:1px solid #372e52}
@@ -127,7 +127,7 @@ select:last-child{margin-bottom:0}
     <button class="primary" id="btn-start">はじめる</button>
     <button id="btn-continue" style="display:none">つづきから</button>
     <div class="btn-row"><button class="ghost" id="btn-title-bgm">BGM： オン／オフ</button><button class="ghost" id="btn-title-help">遊び方</button></div>
-    <p class="version-label">ver. 1.5.3</p>
+    <p class="version-label">ver. 1.5.4</p>
   </div>
 
   <!-- 話の選択 -->
