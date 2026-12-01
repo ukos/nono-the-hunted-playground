@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>THE HUNTED — The Other Side of the Tale</title>
+<meta name="description" content="狩られる側の物語。退治まで30日、集落の暮らしをどう使うか。">
+<link rel="icon" type="image/png" sizes="32x32" href="the-hunted-icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="the-hunted-icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#17131f">
+<style>
+:root{
+  --bg:#17131f; --bg2:#1f1930; --panel:#262038; --panel2:#2e2745;
+  --line:#453a63; --text:#f0e9da; --muted:#b6abcf; --dim:#8d81a8;
+  --accent:#e8862e; --accent2:#d9a441; --danger:#d96a5a; --good:#8fb573;
+  --fact:#7ea6c9; --heard:#d98a5a;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:linear-gradient(180deg,#241a33 0%, var(--bg) 34%, #120e1a 100%);
+  color:var(--text);
+  font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+  min-height:100vh;
+}
+#app{max-width:560px;margin:0 auto;padding:16px 14px 40px}
+h1,h2,h3{margin:0;font-weight:700}
+.screen{display:none}
+.screen.active{display:block}
+.logo{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)}
+.title-sub{text-align:center;color:var(--muted);margin:14px 4px 4px;font-size:15px;line-height:1.7}
+.title-note{text-align:center;color:var(--dim);font-size:12px;margin:8px 4px 18px;line-height:1.7}
+button{
+  font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);
+  border-radius:10px;padding:13px 14px;width:100%;text-align:left;cursor:pointer;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;margin:0 0 10px;
+}
+button:active{transform:translateY(1px)}
+button.primary{background:linear-gradient(180deg,#8a4d1d,#6e3a13);border-color:#a8641f;font-weight:700}
+button:disabled{opacity:.38;cursor:default}
+button.ghost{background:transparent}
+.btn-row{display:flex;gap:10px}
+.btn-row button{flex:1}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.card h3{font-size:16px;margin-bottom:8px}
+.small{font-size:13px;color:var(--muted);line-height:1.7}
+.dim{color:var(--dim);font-size:12px;line-height:1.6}
+.ep-head{display:flex;justify-content:space-between;align-items:baseline;margin:2px 0 10px}
+.ep-title{font-size:19px}
+.days-left{color:var(--accent2);font-weight:700;font-size:15px;white-space:nowrap}
+.notice{background:#3a2430;border:1px solid #6e3a4a;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.7;margin-bottom:12px;color:#f2d7cf}
+.stat-group-title{font-size:13px;color:var(--muted);margin:12px 0 6px;font-weight:700}
+.stat{display:flex;align-items:center;gap:8px;margin:0 0 6px}
+.stat .nm{width:52px;font-size:13px;flex:none}
+.stat .bar{flex:1;height:10px;background:#171224;border-radius:5px;overflow:hidden;border:1px solid #372e52}
+.stat .fill{height:100%;background:linear-gradient(90deg,#7d5ba6,#b083d8);border-radius:5px;transition:width .3s}
+.stat.threat .fill{background:linear-gradient(90deg,#a03d31,#d96a5a)}
+.stat .val{width:30px;text-align:right;font-size:13px;font-weight:700;flex:none}
+.slot{border:1px solid var(--line);border-radius:10px;padding:10px;margin:0 0 10px;background:var(--panel2)}
+.slot .slot-head{font-size:13px;color:var(--accent2);font-weight:700;margin-bottom:8px}
+select{
+  font:inherit;width:100%;background:#1b1529;color:var(--text);border:1px solid var(--line);
+  border-radius:8px;padding:10px;margin:0 0 8px;appearance:none;
+}
+select:last-child{margin-bottom:0}
+.spec-mark{color:var(--accent2);font-size:12px;font-weight:700}
+.fact-box{border-left:4px solid var(--fact);background:#1d2733;border-radius:0 10px 10px 0;padding:10px 12px;margin:0 0 10px}
+.heard-box{border-left:4px solid var(--heard);background:#33231a;border-radius:0 10px 10px 0;padding:10px 12px;margin:0 0 10px}
+.box-label{font-size:12px;font-weight:700;letter-spacing:.06em;margin-bottom:4px}
+.fact-box .box-label{color:var(--fact)}
+.heard-box .box-label{color:var(--heard)}
+.box-text{font-size:14px;line-height:1.8}
+.badge{display:inline-block;font-size:11px;font-weight:700;border-radius:20px;padding:2px 9px;margin-left:8px;vertical-align:middle}
+.badge.dist{background:#6e2f24;color:#ffb9a6}
+.badge.true{background:#2c4a2e;color:#b9e2b0}
+.delta{font-size:13px;color:var(--muted);line-height:1.9}
+.delta b{color:var(--text)}
+.log-item{border-top:1px solid var(--line);padding:9px 2px;font-size:13px;line-height:1.7}
+.log-item:first-child{border-top:none}
+.log-day{color:var(--accent2);font-weight:700;font-size:12px}
+.judge-block{margin:0 0 14px}
+.judge-block .j-title{font-size:15px;font-weight:700;margin-bottom:4px}
+.judge-block .j-num{font-size:13px;color:var(--muted);line-height:1.8}
+.judge-block .j-res{font-size:15px;font-weight:700;margin-top:2px}
+.ending-name{font-size:26px;text-align:center;color:var(--accent2);margin:10px 0 12px;letter-spacing:.04em}
+.ending-text{font-size:15px;line-height:2}
+.legend-box{background:#1b1529;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px;line-height:1.9;margin:0 0 10px}
+.legend-box .box-label{color:var(--accent2)}
+.member-note{font-size:12px;color:var(--dim);line-height:1.6}
+.top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.mini-btn{width:auto;padding:7px 12px;font-size:13px;margin:0}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- タイトル -->
+  <div class="screen" id="scr-title">
+    <img class="logo" src="the-hunted-logo.jpg" alt="THE HUNTED — The Other Side of the Tale">
+    <p class="title-sub">狩られる側の物語。<br>退治まで30日。集落の暮らしを、どう使うか。</p>
+    <p class="title-note">彼らは、なぜ退治されなければならなかったのか。<br>正解のない配分を、30日間くり返すゲームです。</p>
+    <button class="primary" id="btn-start">はじめる</button>
+    <button id="btn-continue" style="display:none">つづきから</button>
+    <button class="ghost" id="btn-title-bgm">BGM： オン／オフ</button>
+  </div>
+
+  <!-- 話の選択 -->
+  <div class="screen" id="scr-select">
+    <div class="top-bar"><h2 style="font-size:19px">話を選ぶ</h2><button class="mini-btn" id="btn-select-back">タイトルへ</button></div>
+    <div class="card">
+      <h3>第1話　桃太郎編 ― 鬼ヶ島の集落</h3>
+      <p class="small">あなたは鬼の集落の長。川向こうの村では、桃から生まれた若者が鬼退治の支度をしている。退治まで30日。</p>
+      <button class="primary" id="btn-ep-momotaro">この話をはじめる</button>
+    </div>
+    <div class="card" style="opacity:.5">
+      <h3>第2話　土蜘蛛編 ― 山の民</h3>
+      <p class="small">準備中</p>
+    </div>
+    <div class="card" style="opacity:.5">
+      <h3>第3話　温羅編 ― 吉備の里</h3>
+      <p class="small">準備中</p>
+    </div>
+  </div>
+
+  <!-- ゲーム -->
+  <div class="screen" id="scr-game">
+    <div class="top-bar">
+      <span class="small" style="font-weight:700;color:var(--text)">桃太郎編 ― 鬼ヶ島の集落</span>
+      <button class="mini-btn" id="btn-bgm">BGM： オン</button>
+    </div>
+    <div class="ep-head">
+      <span class="ep-title" id="day-label">1日目</span>
+      <span class="days-left" id="days-left">退治まで あと30日</span>
+    </div>
+    <div class="notice" id="notice-box"></div>
+
+    <div class="card">
+      <div class="stat-group-title" style="margin-top:0">集落の状態</div>
+      <div id="stats-village"></div>
+      <div class="stat-group-title">村の動き</div>
+      <div id="stats-village2"></div>
+    </div>
+
+    <div class="card">
+      <h3>今日の配分（3つ選ぶ）</h3>
+      <p class="small">行動と担当を選んでください。担当は1日に1つまで。得意な担当（<span class="spec-mark">得手</span>）だと効果が上がります。どの配分にも得と損があり、正解はありません。</p>
+      <div id="slots"></div>
+      <button class="primary" id="btn-endday">この配分で1日を終える</button>
+      <p class="member-note" id="member-notes"></p>
+    </div>
+
+    <div class="card">
+      <h3>これまでの記録</h3>
+      <div id="log-list"><p class="dim">まだ記録はありません。</p></div>
+    </div>
+    <button class="ghost" id="btn-quit">タイトルへ戻る（進行は保存されます）</button>
+  </div>
+
+  <!-- 1日の結果 -->
+  <div class="screen" id="scr-result">
+    <div class="ep-head"><span class="ep-title" id="result-day">1日目</span></div>
+    <div class="card">
+      <h3 id="result-event-title">出来事</h3>
+      <div class="fact-box">
+        <div class="box-label">実際に起きたこと</div>
+        <div class="box-text" id="result-fact"></div>
+      </div>
+      <div class="heard-box">
+        <div class="box-label">村に伝わった話<span class="badge" id="result-badge"></span></div>
+        <div class="box-text" id="result-heard"></div>
+      </div>
+      <p class="delta" id="result-delta"></p>
+    </div>
+    <button class="primary" id="btn-nextday">次の日へ</button>
+  </div>
+
+  <!-- 退治の日の判定 -->
+  <div class="screen" id="scr-judgment">
+    <h2 style="font-size:21px;margin-bottom:6px">退治の日</h2>
+    <p class="small" style="margin-bottom:14px">30日が過ぎた。桃太郎の一行が、島へ渡ってくる。戦いではなく、積み重ねてきたものの判定が始まる。</p>
+    <div class="card" id="judge-blocks"></div>
+    <button class="primary" id="btn-to-ending">結末を見る</button>
+  </div>
+
+  <!-- 結末 -->
+  <div class="screen" id="scr-ending">
+    <p class="dim" style="text-align:center">結末</p>
+    <div class="ending-name" id="ending-name"></div>
+    <div class="card"><p class="ending-text" id="ending-text"></p><p class="delta" id="ending-note"></p></div>
+    <h3 style="font-size:16px;margin:16px 0 8px">語り継がれる話</h3>
+    <div class="legend-box">
+      <div class="box-label">もとの話</div>
+      <div id="legend-original"></div>
+    </div>
+    <div class="legend-box">
+      <div class="box-label">この結末のあとの話</div>
+      <div id="legend-new"></div>
+    </div>
+    <div class="card">
+      <h3>30日の記録</h3>
+      <p class="delta" id="ending-stats"></p>
+    </div>
+    <button class="primary" id="btn-again">もう一度はじめる</button>
+    <button class="ghost" id="btn-ending-title">タイトルへ</button>
+  </div>
+
+</div>
+<script>
+"use strict";
+const DATA =
+{"actions": [{"gain": 6, "id": "farm", "name": "畑と台所", "note": "食料を増やす", "specialty": "ume", "stat": "food", "system": "暮らす"}, {"gain": 5, "id": "care", "name": "集いの世話", "note": "絆を深める", "specialty": "gonta", "stat": "bond", "system": "暮らす"}, {"gain": 5, "id": "works", "name": "逃げ道と隠れ家", "note": "備えを固める", "specialty": "tetsu", "stat": "prep", "system": "備える"}, {"gain": 5, "id": "envoy", "name": "使者を出す", "note": "村との接点を増やす", "specialty": "hayate", "stat": "contact", "system": "備える"}, {"gain": 3, "gain2": 3, "id": "testimony", "name": "証言を集める", "note": "記録と目撃者を増やす", "specialty": "chiyo", "stat": "record", "stat2": "witness", "system": "残す"}, {"gain": 5, "id": "song", "name": "歌を残す", "note": "記録を増やす", "specialty": "suzu", "stat": "record", "system": "残す"}], "daily": {"causeGrowth": 1, "foodCost": 3, "foodEmptyBondLoss": 3}, "distortion": {"base": 50, "causeDistorted": 4, "causeTrue": 1, "floor": 20, "rumorDistorted": 3, "rumorTrue": 1}, "endings": [{"condition": "存続 かつ 伝承値70以上", "id": "another-side", "legend": "むかしむかし、あるところに、鬼の住む島がありました。村の若者が島へ渡ると、鬼たちは畑を耕し、子を育て、祭りの太鼓を打っていました。若者は刀を収めて帰り、こう言いました。『あそこにいたのは、鬼ではなかった』と。その話は、今も両方の村で語られています。", "name": "もう片側の話", "text": "桃太郎の一行は、島の手前で足を止めた。迎えたのは武器ではなく、集落の暮らしの記録と、実態を知る村人たちの証言だった。退治は行われなかった。集落は残り、村にはもう一つの話が残った。"}, {"condition": "存続 かつ 伝承値70未満", "id": "quiet-survival", "legend": "むかしむかし、あるところに、おじいさんとおばあさんがいました。川から流れてきた桃から生まれた桃太郎は、鬼ヶ島へ鬼退治に行きました。鬼は山の奥へ逃げ、宝物は村へ持ち帰られました。めでたし、めでたし。", "name": "静かな存続", "text": "桃太郎の一行は島へ渡ったが、集落の備えは固く、戦いは避けられた。鬼たちは生き延びた。けれど、村で語られる話は今までどおりだ。集落の本当の日々を知る者は、島の外にはいない。"}, {"condition": "生存未満 だが 交渉成立", "id": "shrink", "legendHigh": "むかしむかし、あるところに、鬼の住む島がありました。若者は鬼退治に行きましたが、島の鬼と話し合い、戦わずに帰りました。鬼の集落は小さくなりましたが、今も島の隅で暮らしています。村の古い歌には、その集落の祭りのことが残っているそうです。", "legendLow": "むかしむかし、あるところに、おじいさんとおばあさんがいました。桃太郎は鬼ヶ島へ行き、鬼と約束を交わして帰りました。鬼は島の隅へ移り、二度と村へは近づきませんでした。めでたし、めでたし。", "name": "縮んで生きる", "text": "使者の往復の末に、話し合いがついた。退治は延期され、規模も縮んだ。集落は住む場所を狭め、人数も減った。それでも、灯りは残った。"}, {"condition": "壊滅 かつ 伝承値40以上", "id": "song-remains", "legend": "むかしむかし、あるところに、鬼の住む島がありました。桃太郎は鬼を退治しました。けれど村には、奇妙な歌が残りました。鬼の祭りの歌だそうです。歌の中の鬼は、畑を耕し、迷子を送り、橋を直しています。どうしてそんな歌があるのか、誰も知りません。", "name": "歌だけが残る", "text": "集落は残らなかった。けれど、スズの歌とチヨの記録は、目撃した村人たちの口を伝って村に残った。祭りの夜、村のどこかで、鬼の歌を口ずさむ者がいる。"}, {"condition": "壊滅 かつ 伝承値40未満", "id": "onitaiji", "legend": "むかしむかし、あるところに、おじいさんとおばあさんがいました。川から流れてきた桃から生まれた桃太郎は、犬・猿・キジを連れて鬼ヶ島へ行き、悪い鬼を退治しました。宝物を持ち帰り、村は豊かになりました。めでたし、めでたし。", "name": "鬼退治", "text": "退治の日、集落は持ちこたえられなかった。残された30日の暮らしは、誰にも語られない。村に残ったのは、英雄の話だけだ。"}], "episode": {"actionsPerDay": 3, "community": "鬼ヶ島の集落", "days": 30, "heroSide": {"causeName": "鬼退治の大義", "name": "桃太郎の一行"}, "id": "momotaro", "intro": "鬼ヶ島の集落に、噂が届いた。川向こうの村で、桃から生まれた若者が鬼退治の支度をしているという。来るのは30日後。理由は、誰も本当のところを知らない。知っているのは、村で語られる「鬼」の話だけだ。あなたは集落の長。残された30日を、どう使うか。", "leaderRole": "集落の長", "notice": "桃太郎と名乗る若者が、犬・猿・キジを連れて鬼ヶ島へ向かう。退治の日まで、あと30日。", "subtitle": "鬼ヶ島の集落", "title": "桃太郎編"}, "events": [{"fact": "秋祭りに向けて、広場で太鼓の稽古をした。子らが代わる代わる撥を握る。", "heardDistorted": "鬼が戦の太鼓を打ち鳴らしている。", "heardTrue": "鬼の里で、祭りの太鼓の音がした。", "id": "taiko", "title": "太鼓の稽古"}, {"fact": "山で迷った村の子を見つけ、握り飯を持たせて里の近くまで送った。", "heardDistorted": "鬼が子を攫った。", "heardTrue": "鬼が、迷子の子を里へ送り届けた。", "id": "maigo", "title": "迷子の子"}, {"fact": "村の漁師と川で漁をし、獲物を半分ずつ分け合った。", "heardDistorted": "鬼が川を荒らし、魚を奪っている。", "heardTrue": "鬼と漁師が、川の獲物を分け合った。", "id": "kawa", "title": "川の漁"}, {"fact": "冬に備えて、皆で山へ薪を集めに行った。", "heardDistorted": "鬼が、武器にする木を集めている。", "heardTrue": "鬼が山で薪を集めていた。", "id": "takigi", "title": "薪集め"}, {"fact": "村の病人がいると聞き、熱さましの薬草を届けた。", "heardDistorted": "鬼が村に毒を盛ろうとしている。", "heardTrue": "鬼が、病人へ薬草を届けた。", "id": "kusuri", "title": "薬草"}, {"fact": "壊れかけた橋を見つけ、テツを中心に修繕を手伝った。", "heardDistorted": "鬼が、橋を落とす下見をしている。", "heardTrue": "鬼が橋直しを手伝った。", "id": "hashi", "title": "橋の修繕"}, {"fact": "猪に畑を荒らされ、夜の見回りを始めた。", "heardDistorted": "鬼が夜襲の訓練をしている。", "heardTrue": "鬼が畑の見回りをしている。", "id": "yoru", "title": "夜の見回り"}, {"fact": "今年は豊作だった。収穫を祝う支度をした。", "heardDistorted": "鬼が、戦の前の宴を開いている。", "heardTrue": "鬼の里は、今年は豊作らしい。", "id": "shukaku", "title": "収穫の祝い"}, {"fact": "子鬼たちが川で水遊びをし、大きな声で笑った。", "heardDistorted": "鬼が川を汚している。", "heardTrue": "鬼の子が、川で遊んでいた。", "id": "kodomo", "title": "子らの川遊び"}, {"fact": "行商人が集落に寄り、塩と布を置いていった。代金は干し魚で払った。", "heardDistorted": "鬼が武器を買い集めている。", "heardTrue": "行商人は、鬼の里にも寄るらしい。", "id": "akindo", "title": "行商人"}, {"fact": "畑を荒らした大猪を皆で仕留め、肉を集落中で分け合った。", "heardDistorted": "鬼が、戦の練習に獣を狩っている。", "heardTrue": "鬼が大猪を仕留めた。", "id": "inoshishi", "title": "大猪"}, {"fact": "大雨で小屋の屋根が傷み、皆で直した。濡れた薪は当分使えない。", "heardDistorted": "鬼の里は弱っている。今が好機だ。", "heardTrue": "鬼の里も、雨で困っているらしい。", "id": "ame", "title": "大雨"}, {"fact": "年寄りが一人亡くなり、集落で静かに葬った。夕方、送りの鐘が鳴った。", "heardDistorted": "鬼が集会の鐘を鳴らし、騒いでいる。", "heardTrue": "鬼の里で、葬いがあった。", "id": "tomurai", "title": "葬い"}, {"fact": "橋直しの礼にと、村の長へ干し魚を贈った。", "heardDistorted": "鬼が村の様子を探りに来た。", "heardTrue": "鬼から、干し魚が届いた。", "id": "okurimono", "title": "贈り物"}], "initial": {"bond": 40, "cause": 10, "contact": 0, "food": 50, "prep": 0, "record": 0, "rumor": 0, "witness": 0}, "judgment": {"bondWeakLegendPenalty": 15, "bondWeakThreshold": 20, "legendPartial": 40, "legendStrong": 70, "negotiationContact": 40, "negotiationRumorMax": 45, "surviveComfortMargin": 25, "surviveMargin": 0}, "members": [{"id": "ume", "name": "ウメ", "note": "集落の台所と畑を預かる。誰の腹具合も知っている。", "role": "台所頭", "specialty": "farm"}, {"id": "gonta", "name": "ゴンタ", "note": "川漁の名人。村の市にも顔が利き、集いの場を作るのがうまい。", "role": "漁師", "specialty": "care"}, {"id": "tetsu", "name": "テツ", "note": "家も橋も直す職人。裏山の抜け道を全部知っている。", "role": "大工", "specialty": "works"}, {"id": "hayate", "name": "ハヤテ", "note": "集落一の俊足。村へ使いに出る役目を買って出た。", "role": "走り使い", "specialty": "envoy"}, {"id": "chiyo", "name": "チヨ", "note": "集落の昔を全部覚えている。その話には重みがある。", "role": "最年長", "specialty": "testimony"}, {"id": "suzu", "name": "スズ", "note": "祭りの歌を歌い継ぐ若者。出来事を歌にするのが仕事。", "role": "歌い手", "specialty": "song"}], "originalLegend": "むかしむかし、あるところに、おじいさんとおばあさんがいました。川から流れてきた大きな桃から生まれた桃太郎は、悪い鬼を退治するため、犬・猿・キジを連れて鬼ヶ島へ行きました。鬼は降参し、宝物を差し出しました。桃太郎は宝物を持ち帰り、おじいさんとおばあさんと幸せに暮らしました。めでたし、めでたし。", "specialtyBonus": 2}
+;
+
+/* ============ 状態管理 ============ */
+const SAVE_KEY = "the-hunted-save-v1";
+const BGM_KEY = "the-hunted-bgm";
+const EP = DATA.episode, INIT = DATA.initial, J = DATA.judgment, D = DATA.daily, DZ = DATA.distortion;
+const STAT_DEFS = [
+  {k:"food", nm:"食料"}, {k:"bond", nm:"絆"}, {k:"prep", nm:"備え"},
+  {k:"contact", nm:"接点"}, {k:"record", nm:"記録"}, {k:"witness", nm:"目撃者"}
+];
+const THREAT_DEFS = [ {k:"rumor", nm:"噂"}, {k:"cause", nm:"大義"} ];
+const STAT_NAMES = {food:"食料", bond:"絆", prep:"備え", contact:"接点", record:"記録", witness:"目撃者", rumor:"噂", cause:"大義"};
+let S = null;
+
+function clamp(v){ return Math.max(0, Math.min(100, v)); }
+function save(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(S)); }catch(e){} }
+function loadSave(){ try{ const r = localStorage.getItem(SAVE_KEY); return r ? JSON.parse(r) : null; }catch(e){ return null; } }
+function clearSave(){ try{ localStorage.removeItem(SAVE_KEY); }catch(e){} }
+function newGame(){
+  S = { day:1, stats:Object.assign({}, INIT), usedEvents:[], log:[], last:null, endingId:null };
+  save();
+}
+function $(id){ return document.getElementById(id); }
+function show(id){
+  document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
+  $(id).classList.add("active");
+  window.scrollTo(0,0);
+  if(id === "scr-judgment" || id === "scr-ending") BGM.setMode("judgment"); else BGM.setMode("main");
+}
+
+/* ============ ゲーム画面 ============ */
+function statRow(def, threat){
+  return '<div class="stat' + (threat ? " threat" : "") + '"><span class="nm">' + def.nm +
+    '</span><span class="bar"><span class="fill" id="fill-' + def.k + '"></span></span>' +
+    '<span class="val" id="val-' + def.k + '"></span></div>';
+}
+function renderStats(){
+  $("stats-village").innerHTML = STAT_DEFS.map(d => statRow(d, false)).join("");
+  $("stats-village2").innerHTML = THREAT_DEFS.map(d => statRow(d, true)).join("");
+  STAT_DEFS.concat(THREAT_DEFS).forEach(d => {
+    $("fill-" + d.k).style.width = S.stats[d.k] + "%";
+    $("val-" + d.k).textContent = S.stats[d.k];
+  });
+}
+function memberById(id){ return DATA.members.find(m => m.id === id); }
+function actionById(id){ return DATA.actions.find(a => a.id === id); }
+
+function buildSlots(){
+  const wrap = $("slots"); wrap.innerHTML = "";
+  const defaults = [ ["farm","ume"], ["works","tetsu"], ["song","suzu"] ];
+  const systems = ["暮らす","備える","残す"];
+  for(let i = 0; i < EP.actionsPerDay; i++){
+    const slot = document.createElement("div"); slot.className = "slot";
+    let aOpts = "";
+    systems.forEach(sys => {
+      aOpts += '<optgroup label="' + sys + '">';
+      DATA.actions.filter(a => a.system === sys).forEach(a => {
+        aOpts += '<option value="' + a.id + '"' + (defaults[i][0] === a.id ? " selected" : "") + '>' +
+          a.name + "（" + STAT_NAMES[a.stat] + " +" + a.gain + (a.stat2 ? "、" + STAT_NAMES[a.stat2] + " +" + a.gain2 : "") + "）</option>";
+      });
+      aOpts += "</optgroup>";
+    });
+    const mOpts = DATA.members.map(m =>
+      '<option value="' + m.id + '"' + (defaults[i][1] === m.id ? " selected" : "") + '>' + m.name + "（" + m.role + "）</option>").join("");
+    slot.innerHTML = '<div class="slot-head">行動 ' + (i + 1) + ' <span class="spec-mark" id="spec-' + i + '"></span></div>' +
+      '<select id="action-' + i + '">' + aOpts + '</select>' +
+      '<select id="member-' + i + '">' + mOpts + "</select>";
+    wrap.appendChild(slot);
+  }
+  for(let i = 0; i < EP.actionsPerDay; i++){
+    $("action-" + i).addEventListener("change", refreshSpec);
+    $("member-" + i).addEventListener("change", refreshSpec);
+  }
+  refreshSpec();
+  $("member-notes").innerHTML = DATA.members.map(m =>
+    "<b>" + m.name + "</b>（" + m.role + "）：" + m.note + " 得手は「" + actionById(m.specialty).name + "」。").join("<br>");
+}
+function refreshSpec(){
+  for(let i = 0; i < EP.actionsPerDay; i++){
+    const a = $("action-" + i).value, m = memberById($("member-" + i).value);
+    $("spec-" + i).textContent = (m.specialty === a) ? "得手 ＋" + DATA.specialtyBonus : "";
+  }
+}
+function renderLog(){
+  if(!S.log.length){ $("log-list").innerHTML = '<p class="dim">まだ記録はありません。</p>'; return; }
+  $("log-list").innerHTML = S.log.slice().reverse().map(e =>
+    '<div class="log-item"><span class="log-day">' + e.day + '日目「' + e.title + '」</span>' +
+    '<span class="badge ' + (e.distorted ? "dist" : "true") + '">' + (e.distorted ? "歪んで伝わった" : "そのまま伝わった") + "</span><br>" +
+    "実際：" + e.fact + "<br>伝聞：" + e.heard + "</div>").join("");
+}
+function renderGame(){
+  $("day-label").textContent = S.day + "日目";
+  $("days-left").textContent = "退治まで あと" + (EP.days - S.day + 1) + "日";
+  $("notice-box").textContent = (S.day === 1)
+    ? EP.notice + " " + EP.intro
+    : "退治の日まで、あと" + (EP.days - S.day + 1) + "日。村では今日も、鬼の話が語られている。";
+  renderStats(); buildSlots(); renderLog();
+}
+
+/* ============ 1日の解決 ============ */
+function pickEvent(){
+  let pool = DATA.events.filter(e => !S.usedEvents.includes(e.id));
+  if(!pool.length){ S.usedEvents = []; pool = DATA.events.slice(); }
+  const ev = pool[Math.floor(Math.random() * pool.length)];
+  S.usedEvents.push(ev.id);
+  return ev;
+}
+function resolveDay(){
+  const picks = [];
+  const usedMembers = new Set();
+  for(let i = 0; i < EP.actionsPerDay; i++){
+    const aId = $("action-" + i).value, mId = $("member-" + i).value;
+    if(usedMembers.has(mId)){
+      $("member-notes").innerHTML = '<span style="color:var(--danger);font-weight:700">同じ担当が重なっています。担当は1日に1つまでです。</span>';
+      window.scrollTo(0, document.body.scrollHeight);
+      return;
+    }
+    usedMembers.add(mId);
+    picks.push({a: actionById(aId), m: memberById(mId)});
+  }
+  const deltas = {};
+  const add = (k, v) => { S.stats[k] = clamp(S.stats[k] + v); deltas[k] = (deltas[k] || 0) + v; };
+  picks.forEach(p => {
+    const bonus = (p.m.specialty === p.a.id) ? DATA.specialtyBonus : 0;
+    add(p.a.stat, p.a.gain + bonus);
+    if(p.a.stat2) add(p.a.stat2, p.a.gain2);
+  });
+  add("food", -D.foodCost);
+  if(S.stats.food <= 0) add("bond", -D.foodEmptyBondLoss);
+  add("cause", D.causeGrowth);
+  const ev = pickEvent();
+  const chance = Math.max(DZ.floor, DZ.base - S.stats.witness);
+  const distorted = (Math.random() * 100) < chance;
+  if(distorted){ add("rumor", DZ.rumorDistorted); add("cause", DZ.causeDistorted); }
+  else { add("rumor", DZ.rumorTrue); add("cause", DZ.causeTrue); add("witness", 1); }
+  const entry = { day:S.day, title:ev.title, fact:ev.fact, heard: distorted ? ev.heardDistorted : ev.heardTrue, distorted:distorted };
+  S.log.push(entry);
+  S.last = { entry:entry, deltas:deltas, chance:chance };
+  S.day += 1;
+  save();
+  renderResult();
+  show("scr-result");
+}
+function renderResult(){
+  const e = S.last.entry, d = S.last.deltas;
+  $("result-day").textContent = e.day + "日目 ― " + e.title;
+  $("result-event-title").textContent = "今日の出来事「" + e.title + "」";
+  $("result-fact").textContent = e.fact;
+  $("result-heard").textContent = e.heard;
+  const badge = $("result-badge");
+  badge.textContent = e.distorted ? "歪んで伝わった" : "そのまま伝わった";
+  badge.className = "badge " + (e.distorted ? "dist" : "true");
+  const parts = Object.keys(d).filter(k => d[k] !== 0).map(k =>
+    STAT_NAMES[k] + " <b>" + (d[k] > 0 ? "+" : "") + d[k] + "</b>");
+  $("result-delta").innerHTML = "変化：" + parts.join("　") +
+    (e.distorted ? "<br>噂が歪む確率は " + S.last.chance + "％ でした。目撃者が増えると下がります。" : "<br>実態を見た村人が、目撃者として残りました。");
+  $("btn-nextday").textContent = (S.day > EP.days) ? "退治の日へ" : "次の日へ";
+}
+
+/* ============ 判定と結末 ============ */
+function computeEnding(){
+  const st = S.stats;
+  const margin = st.prep - st.cause;
+  const survive = margin >= J.surviveMargin;
+  const negotiation = st.contact >= J.negotiationContact && st.rumor <= J.negotiationRumorMax;
+  let legendVal = st.record + st.witness;
+  const bondWeak = st.bond < J.bondWeakThreshold;
+  if(bondWeak) legendVal -= J.bondWeakLegendPenalty;
+  let ending, legendText;
+  if(survive && legendVal >= J.legendStrong){ ending = DATA.endings.find(e => e.id === "another-side"); }
+  else if(survive){ ending = DATA.endings.find(e => e.id === "quiet-survival"); }
+  else if(negotiation){ ending = DATA.endings.find(e => e.id === "shrink"); }
+  else if(legendVal >= J.legendPartial){ ending = DATA.endings.find(e => e.id === "song-remains"); }
+  else { ending = DATA.endings.find(e => e.id === "onitaiji"); }
+  if(ending.id === "shrink") legendText = (legendVal >= J.legendPartial) ? ending.legendHigh : ending.legendLow;
+  else legendText = ending.legend;
+  const note = (survive && negotiation) ? "なお、使者の交渉により、退治は延期され規模も縮んだと、村の記録には残った。" : "";
+  return { margin:margin, survive:survive, negotiation:negotiation, legendVal:legendVal, bondWeak:bondWeak, ending:ending, legendText:legendText, note:note };
+}
+function renderJudgment(){
+  const r = computeEnding(), st = S.stats;
+  const blocks = [
+    { t:"生存の判定", n:"備え " + st.prep + " ― 大義 " + st.cause + " ＝ " + r.margin,
+      res: r.survive ? (r.margin >= J.surviveComfortMargin ? "集落は、ほぼ無傷で持ちこたえた。" : "集落は持ちこたえた。") : "このままでは、集落は持ちこたえない。" },
+    { t:"交渉の判定", n:"接点 " + st.contact + "（必要 " + J.negotiationContact + "）／ 噂 " + st.rumor + "（上限 " + J.negotiationRumorMax + "）",
+      res: r.negotiation ? "話し合いがついた。退治は延期され、規模も縮む。" : "話し合いの席には、ついに着けなかった。" },
+    { t:"伝承の判定", n:"記録 " + st.record + " ＋ 目撃者 " + st.witness + (r.bondWeak ? " ― 結束の弱さ " + J.bondWeakLegendPenalty : "") + " ＝ 伝承値 " + r.legendVal,
+      res: r.legendVal >= J.legendStrong ? "話は、大きく書き換わる。" : (r.legendVal >= J.legendPartial ? "話は、一部書き換わる。" : "話は、もとのまま語られる。") }
+  ];
+  $("judge-blocks").innerHTML = blocks.map(b =>
+    '<div class="judge-block"><div class="j-title">' + b.t + '</div><div class="j-num">' + b.n + '</div><div class="j-res">' + b.res + "</div></div>").join("");
+}
+function renderEnding(){
+  const r = computeEnding(), st = S.stats;
+  S.endingId = r.ending.id; save();
+  $("ending-name").textContent = r.ending.name;
+  $("ending-text").textContent = r.ending.text;
+  $("ending-note").textContent = r.note;
+  $("legend-original").textContent = DATA.originalLegend;
+  $("legend-new").textContent = r.legendText;
+  $("ending-stats").innerHTML = STAT_DEFS.concat(THREAT_DEFS).map(d => STAT_NAMES[d.k] + " <b>" + st[d.k] + "</b>").join("　") +
+    "<br>歪んで伝わった出来事：" + S.log.filter(e => e.distorted).length + "件／" + S.log.length + "件";
+}
+
+/* ============ BGM（FM音源・多重レイヤー） ============ */
+const BGM = (() => {
+  let ctx = null, master = null, lp = null, timer = null;
+  let on = (localStorage.getItem(BGM_KEY) !== "off");
+  let mode = "main";
+  let barIdx = 0, nextTime = 0;
+  const BAR = 6.0;
+  const CHORDS = [
+    { root:38, pad:[62,65,69] },   /* Dm */
+    { root:34, pad:[58,62,65] },   /* Bb */
+    { root:43, pad:[55,58,62] },   /* Gm */
+    { root:33, pad:[57,61,64] }    /* A */
+  ];
+  const MOTIF = [74,0,72,69, 0,69,0,0, 77,74,0,72, 74,0,0,0];
+  const mf = m => 440 * Math.pow(2, (m - 69) / 12);
+  function ensure(){
+    if(ctx) return true;
+    try{
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1400; lp.Q.value = 0.4;
+      master = ctx.createGain(); master.gain.value = on ? 0.42 : 0;
+      lp.connect(master); master.connect(ctx.destination);
+    }catch(e){ return false; }
+    return true;
+  }
+  function fm(t, midi, dur, vol, ratio, idx0, idx1, attack){
+    const car = ctx.createOscillator(); car.type = "sine"; car.frequency.value = mf(midi);
+    const mod = ctx.createOscillator(); mod.type = "sine"; mod.frequency.value = mf(midi) * ratio;
+    const mg = ctx.createGain();
+    mg.gain.setValueAtTime(mf(midi) * idx0, t);
+    mg.gain.exponentialRampToValueAtTime(Math.max(1, mf(midi) * idx1), t + dur);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(vol, t + attack);
+    g.gain.setValueAtTime(vol, t + Math.max(attack, dur - 1.6));
+    g.gain.linearRampToValueAtTime(0, t + dur);
+    mod.connect(mg); mg.connect(car.frequency);
+    car.connect(g); g.connect(lp);
+    car.start(t); mod.start(t); car.stop(t + dur + 0.1); mod.stop(t + dur + 0.1);
+  }
+  function scheduleBar(t, idx){
+    const ch = CHORDS[idx % 4], jud = (mode === "judgment");
+    fm(t, ch.root, BAR + 1.2, jud ? 0.20 : 0.16, 1.0, 0.35, 0.05, 1.8);            /* ドローン */
+    fm(t, ch.root - 12, BAR + 1.2, jud ? 0.14 : 0.07, 1.0, 0.2, 0.02, 2.2);        /* サブ */
+    ch.pad.forEach((p, i) => {                                                     /* パッド */
+      fm(t + i * 0.06, jud ? p - 12 : p, BAR + 1.8, 0.055, 1.003, 0.7, 0.1, 2.4);
+      fm(t + i * 0.06, jud ? p - 12 : p, BAR + 1.8, 0.03, 2.01, 0.4, 0.05, 3.0);
+    });
+    for(let s = 0; s < 4; s++){                                                    /* 旋律 */
+      const note = MOTIF[(idx % 4) * 4 + s];
+      if(!note) continue;
+      if(jud && s % 2 === 1) continue;
+      fm(t + s * (BAR / 4), jud ? note - 12 : note, 2.8, 0.085, 3.01, 2.4, 0.05, 0.01);
+    }
+    if(jud){                                                                       /* 重い鼓動 */
+      fm(t, ch.root - 12, 1.1, 0.22, 1.0, 0.9, 0.05, 0.01);
+      fm(t + BAR / 2, ch.root - 12, 1.1, 0.16, 1.0, 0.9, 0.05, 0.01);
+    }
+  }
+  function tick(){
+    if(!ctx) return;
+    while(nextTime < ctx.currentTime + 1.2){
+      scheduleBar(nextTime, barIdx);
+      nextTime += BAR; barIdx++;
+    }
+  }
+  return {
+    start(){
+      if(!ensure()) return;
+      if(ctx.state === "suspended") ctx.resume();
+      if(timer) return;
+      nextTime = ctx.currentTime + 0.1; barIdx = 0;
+      timer = setInterval(tick, 200); tick();
+    },
+    setMode(m){ mode = m; },
+    toggle(){
+      on = !on;
+      try{ localStorage.setItem(BGM_KEY, on ? "on" : "off"); }catch(e){}
+      if(master && ctx) master.gain.linearRampToValueAtTime(on ? 0.42 : 0, ctx.currentTime + 0.4);
+      return on;
+    },
+    isOn(){ return on; }
+  };
+})();
+function refreshBgmLabels(){
+  const t = BGM.isOn() ? "BGM： オン" : "BGM： オフ";
+  $("btn-bgm").textContent = t;
+  $("btn-title-bgm").textContent = t + "／オフ切替";
+}
+
+/* ============ 画面遷移 ============ */
+$("btn-start").addEventListener("click", () => { BGM.start(); show("scr-select"); });
+$("btn-continue").addEventListener("click", () => {
+  BGM.start();
+  const sv = loadSave(); if(!sv) return;
+  S = sv;
+  if(S.endingId){ renderEnding(); show("scr-ending"); }
+  else if(S.day > EP.days){ renderJudgment(); show("scr-judgment"); }
+  else if(S.last && S.log.length && S.log[S.log.length - 1].day === S.day - 1){ renderResult(); show("scr-result"); }
+  else { renderGame(); show("scr-game"); }
+});
+$("btn-select-back").addEventListener("click", () => show("scr-title"));
+$("btn-ep-momotaro").addEventListener("click", () => { newGame(); renderGame(); show("scr-game"); });
+$("btn-endday").addEventListener("click", resolveDay);
+$("btn-nextday").addEventListener("click", () => {
+  if(S.day > EP.days){ renderJudgment(); show("scr-judgment"); }
+  else { renderGame(); show("scr-game"); }
+});
+$("btn-to-ending").addEventListener("click", () => { renderEnding(); show("scr-ending"); });
+$("btn-again").addEventListener("click", () => { clearSave(); newGame(); renderGame(); show("scr-game"); });
+$("btn-ending-title").addEventListener("click", () => { clearSave(); S = null; syncTitle(); show("scr-title"); });
+$("btn-quit").addEventListener("click", () => { syncTitle(); show("scr-title"); });
+$("btn-bgm").addEventListener("click", () => { BGM.start(); BGM.toggle(); refreshBgmLabels(); });
+$("btn-title-bgm").addEventListener("click", () => { BGM.start(); BGM.toggle(); refreshBgmLabels(); });
+function syncTitle(){
+  $("btn-continue").style.display = loadSave() ? "block" : "none";
+  refreshBgmLabels();
+}
+syncTitle();
+show("scr-title");
+</script>
+</body>
+</html>
