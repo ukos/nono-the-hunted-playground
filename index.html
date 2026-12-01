@@ -64,7 +64,7 @@ button.ghost{background:transparent}
 .ol-note{text-align:center;font-size:13px;margin:7px 0 0;line-height:1.6}
 .ol-note b{color:var(--accent)}
 .ol-sep{border-top:1px solid var(--line);margin:16px 0 14px}
-.ol-stack{position:relative;display:flex;height:18px;border-radius:7px;overflow:hidden;border:1px solid var(--line);background:#171224}
+.ol-stack{position:relative;display:flex;height:14px;border-radius:7px;overflow:hidden;border:1px solid var(--line);background:#171224}
 .ol-stack .ol-s1{background:#7d5ba6}
 .ol-stack .ol-s2{background:#4e7fa8}
 .ol-tick{position:absolute;top:0;width:2px;height:100%;background:#ffd98a;opacity:.9}
@@ -76,6 +76,16 @@ button.ghost{background:transparent}
 .ol-track .ol-fill-p{height:100%;border-radius:6px;background:linear-gradient(90deg,#7d5ba6,#b083d8)}
 .ol-track .ol-fill-r{height:100%;border-radius:6px;background:linear-gradient(90deg,#a03d31,#d96a5a)}
 .ol-goal-line{position:absolute;top:-3px;width:2px;height:16px;background:#ffd98a}
+.ol-line{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.ol-line-name{font-size:15px;font-weight:800;flex:none}
+.ol-line-mid{font-size:12px;color:var(--muted)}
+.ol-line-val{font-size:20px;font-weight:800;margin-left:auto}
+.ol-line-next{font-size:12px;color:var(--accent);flex:none}
+.ol-ml{margin-left:auto}
+.ol-warn{font-size:12px;color:#e8a09a;margin:5px 0 0;line-height:1.6}
+.ol-goal2{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.ol-goal2-lab{width:118px;flex:none;font-size:12.5px}
+.ol-goal2 .ol-track{flex:1}
 .crisis-note{background:#3a2430;border:1px solid #6e3a4a;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.7;margin:0 0 12px;color:#f2d7cf}
 .judge-block.jb-hidden{display:none}
 .reveal{animation:fadeUp 1.1s ease both}
@@ -150,7 +160,7 @@ select:last-child{margin-bottom:0}
     <button class="primary" id="btn-start">はじめる</button>
     <button id="btn-continue" style="display:none">つづきから</button>
     <div class="btn-row"><button class="ghost" id="btn-title-bgm">BGM： オン／オフ</button><button class="ghost" id="btn-title-help">遊び方</button></div>
-    <p class="version-label">ver. 1.6</p>
+    <p class="version-label">ver. 1.6.1</p>
   </div>
 
   <!-- 話の選択 -->
@@ -237,25 +247,28 @@ select:last-child{margin-bottom:0}
       <div class="ol-vs-bar"><div class="ol-a" id="ol-bar-prep"></div><div class="ol-b" id="ol-bar-cause"></div></div>
       <p class="ol-note" id="ol-margin-note"></p>
       <div class="ol-sep"></div>
-      <h3>伝承値 ＝ 記録 ＋ 目撃者</h3>
-      <div class="ol-vs-head">
-        <div><div class="ol-lab" id="ol-legend-lab">記録 0 ＋ 目撃者 0</div><div class="ol-num" id="ol-legend">0</div></div>
-        <div class="ol-right"><div class="ol-lab">次の目安まで</div><div class="ol-num ol-num-sm" id="ol-legend-next"></div></div>
+      <div class="ol-line">
+        <span class="ol-line-name">伝承値</span>
+        <span class="ol-line-mid" id="ol-legend-lab">記録 0 ＋ 目撃者 0</span>
+        <span class="ol-line-val" id="ol-legend">0</span>
+        <span class="ol-line-next" id="ol-legend-next"></span>
       </div>
       <div class="ol-stack"><div class="ol-s1" id="ol-bar-record"></div><div class="ol-s2" id="ol-bar-witness"></div><i class="ol-tick" id="ol-tick-40"></i><i class="ol-tick" id="ol-tick-70"></i></div>
       <div class="ol-ticks"><span id="ol-ticklab-40"></span><span id="ol-ticklab-70"></span></div>
-      <p class="ol-note" id="ol-legend-note"></p>
+      <p class="ol-warn" id="ol-legend-note" style="display:none"></p>
       <div class="ol-sep"></div>
-      <h3>交渉の条件</h3>
-      <div class="ol-goal">
-        <div class="ol-goal-lab"><span>接点</span><span id="ol-contact-lab"></span></div>
+      <div class="ol-line">
+        <span class="ol-line-name">交渉の条件</span>
+        <span class="ol-line-next ol-ml" id="ol-nego-note"></span>
+      </div>
+      <div class="ol-goal2">
+        <span class="ol-goal2-lab" id="ol-contact-lab"></span>
         <div class="ol-track"><div class="ol-fill-p" id="ol-bar-contact"></div><div class="ol-goal-line" id="ol-goal-contact"></div></div>
       </div>
-      <div class="ol-goal">
-        <div class="ol-goal-lab"><span>噂</span><span id="ol-rumor-lab"></span></div>
+      <div class="ol-goal2" style="margin-bottom:0">
+        <span class="ol-goal2-lab" id="ol-rumor-lab"></span>
         <div class="ol-track"><div class="ol-fill-r" id="ol-bar-rumor"></div><div class="ol-goal-line" id="ol-goal-rumor"></div></div>
       </div>
-      <p class="ol-note" id="ol-nego-note"></p>
     </div>
 
     <div class="card">
@@ -425,18 +438,21 @@ function renderOutlook(){
   const t40 = $("ol-ticklab-40"), t70 = $("ol-ticklab-70");
   t40.style.left = J.legendPartial + "%"; t40.textContent = J.legendPartial + " 部分書換";
   t70.style.left = J.legendStrong + "%"; t70.textContent = J.legendStrong + " 強く書換";
-  $("ol-legend-next").textContent = legend >= J.legendStrong ? "到達" : "あと " + (legend >= J.legendPartial ? J.legendStrong - legend : J.legendPartial - legend);
-  let lnote = legend >= J.legendStrong ? "このままなら、話は強く書き換わる"
-    : legend >= J.legendPartial ? "このままなら、話は部分的に書き換わる"
-    : "このままでは、話は従来どおりに語られる";
-  if (st.bond < J.bondWeakThreshold) lnote += "（絆が" + J.bondWeakThreshold + "未満のため、判定では伝承値 −" + J.bondWeakLegendPenalty + "）";
-  $("ol-legend-note").textContent = lnote;
+  $("ol-legend-next").textContent = legend >= J.legendStrong ? "強く書換に到達" : "次の目安まで あと " + (legend >= J.legendPartial ? J.legendStrong - legend : J.legendPartial - legend);
+  const lnote = $("ol-legend-note");
+  if (st.bond < J.bondWeakThreshold) {
+    lnote.style.display = "";
+    lnote.textContent = "絆が" + J.bondWeakThreshold + "未満のため、判定では伝承値 −" + J.bondWeakLegendPenalty;
+  } else {
+    lnote.style.display = "none";
+    lnote.textContent = "";
+  }
   $("ol-bar-contact").style.width = st.contact + "%";
   $("ol-goal-contact").style.left = J.negotiationContact + "%";
-  $("ol-contact-lab").innerHTML = "<b>" + st.contact + "</b> ／ 目安 " + J.negotiationContact;
+  $("ol-contact-lab").innerHTML = "接点 <b>" + st.contact + "</b>／目安 " + J.negotiationContact;
   $("ol-bar-rumor").style.width = st.rumor + "%";
   $("ol-goal-rumor").style.left = J.negotiationRumorMax + "%";
-  $("ol-rumor-lab").innerHTML = "<b>" + st.rumor + "</b> ／ 上限 " + J.negotiationRumorMax;
+  $("ol-rumor-lab").innerHTML = "噂 <b>" + st.rumor + "</b>／上限 " + J.negotiationRumorMax;
   const okC = st.contact >= J.negotiationContact, okR = st.rumor <= J.negotiationRumorMax;
   const lack = [];
   if (!okC) lack.push("接点 あと " + (J.negotiationContact - st.contact));
