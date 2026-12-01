@@ -61,8 +61,8 @@ button.ghost{background:transparent}
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .preset-row{display:flex;gap:8px;margin:0 0 10px}
 .preset-row button{flex:1;padding:9px 2px;font-size:13px;text-align:center}
-.choice-btn{display:block;width:100%;text-align:left;margin:0 0 10px;padding:13px 14px;line-height:1.5;font-weight:700}
-.choice-btn .c-note{display:block;font-size:12px;font-weight:400;opacity:.78;margin-top:3px;line-height:1.6}
+.choice-btn{display:block;width:100%;text-align:left;margin:0 0 10px;padding:13px 14px;line-height:1.5;font-weight:700;white-space:normal;overflow:visible}
+.choice-btn .c-note{display:block;font-size:12px;font-weight:400;opacity:.78;margin-top:3px;line-height:1.6;white-space:normal}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
 .card h3{font-size:16px;margin-bottom:8px}
 .small{font-size:13px;color:var(--muted);line-height:1.7}
@@ -127,7 +127,7 @@ select:last-child{margin-bottom:0}
     <button class="primary" id="btn-start">はじめる</button>
     <button id="btn-continue" style="display:none">つづきから</button>
     <div class="btn-row"><button class="ghost" id="btn-title-bgm">BGM： オン／オフ</button><button class="ghost" id="btn-title-help">遊び方</button></div>
-    <p class="version-label">ver. 1.5.2</p>
+    <p class="version-label">ver. 1.5.3</p>
   </div>
 
   <!-- 話の選択 -->
