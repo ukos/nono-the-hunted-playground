@@ -3,6 +3,7 @@
   "short_name": "THE HUNTED",
   "start_url": ".",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#17131f",
   "theme_color": "#17131f",
   "icons": [

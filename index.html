@@ -89,6 +89,10 @@ button.ghost{background:transparent}
 .ol-mini{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}
 .ol-mini .stat{margin:0}
 .ol-mini .stat .nm{width:34px}
+#rotate-notice{display:none}
+@media (orientation:landscape) and (max-height:540px){
+  #rotate-notice{display:flex;position:fixed;inset:0;background:#171224;z-index:100;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:16px;line-height:1.9;color:var(--text)}
+}
 .crisis-note{background:#3a2430;border:1px solid #6e3a4a;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.7;margin:0 0 12px;color:#f2d7cf}
 .judge-block.jb-hidden{display:none}
 .reveal{animation:fadeUp 1.1s ease both}
@@ -153,6 +157,7 @@ select:last-child{margin-bottom:0}
 </style>
 </head>
 <body>
+<div id="rotate-notice"><p>このゲームは縦向き専用です。<br>端末を縦向きに戻してください。</p></div>
 <div id="app">
 
   <!-- タイトル -->
@@ -163,7 +168,7 @@ select:last-child{margin-bottom:0}
     <button class="primary" id="btn-start">はじめる</button>
     <button id="btn-continue" style="display:none">つづきから</button>
     <div class="btn-row"><button class="ghost" id="btn-title-bgm">BGM： オン／オフ</button><button class="ghost" id="btn-title-help">遊び方</button></div>
-    <p class="version-label">ver. 1.6.2</p>
+    <p class="version-label">ver. 1.6.3</p>
   </div>
 
   <!-- 話の選択 -->
@@ -199,8 +204,8 @@ select:last-child{margin-bottom:0}
         <li><b>場面の絵</b>：集落の様子。残り日数で、夕景→夕闇→夜と変わります</li>
         <li><b>お知らせ（赤い枠）</b>：その日の状況。残り7日を切ると文面も変わります</li>
         <li><b>仲間の一言</b>：毎朝、誰かが状況に応じた一言を言います。ヒントでもあります</li>
-        <li><b>退治の日の見通し</b>：備えと大義のせめぎ合い、伝承値（記録＋目撃者）、交渉の条件を、絵で見せるカードです</li>
-        <li><b>食料と絆</b>：見通しカードの一番下に小さく表示されます。食料は毎日減り、0になると絆が傷つきます</li>
+        <li><b>退治の日の見通し</b>：判定に関わる数字を、絵で見せるカードです。<b>備えと大義のせめぎ合い</b>（割合のバーと差）、<b>伝承値</b>（記録＋目撃者の積み上げ。目安は40と70）、<b>交渉の条件</b>（接点の目安と噂の上限に線）が入っています</li>
+        <li><b>食料と絆</b>：見通しカードの一番下に小さく表示されます。食料は毎日3ずつ減り、0になると絆が傷つきます</li>
         <li><b>今日の配分</b>：行動3つと担当を選ぶ場所。方針ボタンで一括入力もできます。配分は前日のものを引き継ぎます</li>
         <li><b>これまでの記録</b>：過去の出来事と、村にどう伝わったかの一覧です</li>
       </ol>
@@ -219,6 +224,7 @@ select:last-child{margin-bottom:0}
         <li><b>BGM</b>：音楽のオン／オフ。設定は端末に保存されます</li>
         <li><b>つづきから</b>：進行は自動で保存されます（同じ端末・同じブラウザの中だけです）</li>
         <li><b>タイトルへ戻る</b>：ゲーム画面の一番下にあります。進行は保存されたままです</li>
+        <li><b>画面の向き</b>：このゲームは縦向き専用です。横向きにすると案内が表示されます</li>
       </ul>
     </div>
     <button class="primary" id="btn-help-back">戻る</button>
