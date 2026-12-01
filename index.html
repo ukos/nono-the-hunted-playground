@@ -169,7 +169,7 @@ select:last-child{margin-bottom:0}
     <button class="primary" id="btn-start">はじめる</button>
     <button id="btn-continue" style="display:none">つづきから</button>
     <div class="btn-row"><button class="ghost" id="btn-title-bgm">BGM： オン／オフ</button><button class="ghost" id="btn-title-help">遊び方</button></div>
-    <p class="version-label">ver. 1.7.0</p>
+    <p class="version-label">ver. 1.7.1</p>
   </div>
 
   <!-- 話の選択 -->
@@ -205,7 +205,7 @@ select:last-child{margin-bottom:0}
         <li><b>場面の絵</b>：集落の様子。残り日数で、夕景→夕闇→夜と変わります</li>
         <li><b>お知らせ（赤い枠）</b>：その日の状況。残り7日を切ると文面も変わります</li>
         <li><b>仲間の一言</b>：毎朝、誰かが状況に応じた一言を言います。ヒントでもあります</li>
-        <li><b>配分を変更／この配分で1日を終える</b>：左のボタンで今日の配分を開きます（もう一度押すと閉じます）。右のボタンで、今の配分のまま1日を終えます</li>
+        <li><b>配分を変更／1日を過ごす</b>：左のボタンで今日の配分を開きます（もう一度押すと閉じます）。右のボタンで、今の配分のまま1日を過ごします</li>
         <li><b>退治の日の見通し</b>：判定に関わる数字を、絵で見せるカードです。<b>備えと大義のせめぎ合い</b>（割合のバーと差）、<b>伝承値</b>（記録＋目撃者の積み上げ。目安は40と70）、<b>交渉の条件</b>（接点の目安と噂の上限に線）が入っています</li>
         <li><b>食料と絆</b>：見通しカードの一番下に小さく表示されます。食料は毎日3ずつ減り、0になると絆が傷つきます</li>
         <li><b>今日の配分</b>：「配分を変更」を押すと、見通しの上に開きます。行動3つと担当を選ぶ場所で、方針ボタンで一括入力もできます。配分は前日のものを引き継ぐので、変えない日は開かずに1日を終えて構いません</li>
@@ -216,7 +216,7 @@ select:last-child{margin-bottom:0}
       <h3>1日の流れ</h3>
       <ol class="help-list">
         <li>配分を変えたい日は「配分を変更」を押して直す（行動3つ＋担当。担当は1人1つまで、得意な担当は効果+2）。変えない日はそのままでよい</li>
-        <li>「この配分で1日を終える」を押す</li>
+        <li>「1日を過ごす」を押す（配分を開いているときは、配分の下の「この配分で1日を終える」でも同じです）</li>
         <li>出来事が起きる。対応を選ぶ画面が出ることもあります（どちらにも得と損があります）</li>
         <li>「実際に起きたこと」と「村に伝わった話」を見比べる。歪んで伝わると、噂と大義が大きく育ちます</li>
         <li>次の日へ。10日目・20日目・27日目には大きな節目があります</li>
@@ -250,7 +250,7 @@ select:last-child{margin-bottom:0}
 
     <div class="btn-row day-actions">
       <button class="ghost" id="btn-alloc-toggle">配分を変更</button>
-      <button class="primary" id="btn-endday-quick">この配分で1日を終える</button>
+      <button class="primary" id="btn-endday-quick">1日を過ごす</button>
     </div>
     <div class="card" id="alloc-card" style="display:none">
       <h3>今日の配分（3つ選ぶ）</h3>
