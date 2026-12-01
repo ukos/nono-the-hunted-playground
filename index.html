@@ -50,6 +50,7 @@ button.ghost{background:transparent}
 .ep-title{font-size:19px}
 .days-left{color:var(--accent2);font-weight:700;font-size:15px;white-space:nowrap}
 .notice{background:#3a2430;border:1px solid #6e3a4a;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.7;margin-bottom:12px;color:#f2d7cf}
+.scene-img{width:100%;aspect-ratio:5/2;object-fit:cover;display:block;border-radius:10px;border:1px solid var(--line);margin:0 0 12px}
 .stat-group-title{font-size:13px;color:var(--muted);margin:12px 0 6px;font-weight:700}
 .stat{display:flex;align-items:center;gap:8px;margin:0 0 6px}
 .stat .nm{width:52px;font-size:13px;flex:none}
@@ -133,6 +134,7 @@ select:last-child{margin-bottom:0}
       <span class="ep-title" id="day-label">1日目</span>
       <span class="days-left" id="days-left">退治まで あと30日</span>
     </div>
+    <img class="scene-img" id="scene-game" src="scene-early.jpg" alt="鬼ヶ島の集落">
     <div class="notice" id="notice-box"></div>
 
     <div class="card">
@@ -160,6 +162,7 @@ select:last-child{margin-bottom:0}
   <!-- 1日の結果 -->
   <div class="screen" id="scr-result">
     <div class="ep-head"><span class="ep-title" id="result-day">1日目</span></div>
+    <img class="scene-img" id="scene-result" src="scene-early.jpg" alt="鬼ヶ島の集落">
     <div class="card">
       <h3 id="result-event-title">出来事</h3>
       <div class="fact-box">
@@ -300,7 +303,9 @@ function renderLog(){
     '<span class="badge ' + (e.distorted ? "dist" : "true") + '">' + (e.distorted ? "歪んで伝わった" : "そのまま伝わった") + "</span><br>" +
     "実際：" + e.fact + "<br>伝聞：" + e.heard + "</div>").join("");
 }
+function sceneFor(day){ return day <= 10 ? "scene-early.jpg" : (day <= 20 ? "scene-mid.jpg" : "scene-late.jpg"); }
 function renderGame(){
+  $("scene-game").src = sceneFor(S.day);
   $("day-label").textContent = S.day + "日目";
   $("days-left").textContent = "退治まで あと" + (EP.days - S.day + 1) + "日";
   $("notice-box").textContent = (S.day === 1)
@@ -355,6 +360,7 @@ function resolveDay(){
 }
 function renderResult(){
   const e = S.last.entry, d = S.last.deltas;
+  $("scene-result").src = sceneFor(e.day);
   $("result-day").textContent = e.day + "日目 ― " + e.title;
   $("result-event-title").textContent = "今日の出来事「" + e.title + "」";
   $("result-fact").textContent = e.fact;
