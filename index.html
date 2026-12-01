@@ -422,18 +422,18 @@ const BGM = (() => {
   let barIdx = 0, nextTime = 0;
   const BAR = 6.0;
   const CHORDS = [
-    { root:38, pad:[62,65,69] },   /* Dm */
-    { root:34, pad:[58,62,65] },   /* Bb */
-    { root:43, pad:[55,58,62] },   /* Gm */
-    { root:33, pad:[57,61,64] }    /* A */
+    { root:36, pad:[64,67,72] },   /* C */
+    { root:45, pad:[69,72,76] },   /* Am */
+    { root:41, pad:[65,69,72] },   /* F */
+    { root:43, pad:[67,71,74] }    /* G */
   ];
-  const MOTIF = [74,0,72,69, 0,69,0,0, 77,74,0,72, 74,0,0,0];
+  const MOTIF = [76,0,74,72, 0,74,0,0, 79,76,0,74, 76,0,0,0];
   const mf = m => 440 * Math.pow(2, (m - 69) / 12);
   function ensure(){
     if(ctx) return true;
     try{
       ctx = new (window.AudioContext || window.webkitAudioContext)();
-      lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1400; lp.Q.value = 0.4;
+      lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1100; lp.Q.value = 0.4;
       master = ctx.createGain(); master.gain.value = on ? 0.42 : 0;
       lp.connect(master); master.connect(ctx.destination);
     }catch(e){ return false; }
@@ -460,13 +460,13 @@ const BGM = (() => {
     fm(t, ch.root - 12, BAR + 1.2, jud ? 0.14 : 0.07, 1.0, 0.2, 0.02, 2.2);        /* サブ */
     ch.pad.forEach((p, i) => {                                                     /* パッド */
       fm(t + i * 0.06, jud ? p - 12 : p, BAR + 1.8, 0.055, 1.003, 0.7, 0.1, 2.4);
-      fm(t + i * 0.06, jud ? p - 12 : p, BAR + 1.8, 0.03, 2.01, 0.4, 0.05, 3.0);
+      fm(t + i * 0.06, jud ? p - 12 : p, BAR + 1.8, 0.016, 2.01, 0.22, 0.04, 3.0);
     });
     for(let s = 0; s < 4; s++){                                                    /* 旋律 */
       const note = MOTIF[(idx % 4) * 4 + s];
       if(!note) continue;
       if(jud && s % 2 === 1) continue;
-      fm(t + s * (BAR / 4), jud ? note - 12 : note, 2.8, 0.085, 3.01, 2.4, 0.05, 0.01);
+      fm(t + s * (BAR / 4), jud ? note - 12 : note, 3.2, 0.06, 2.0, 0.7, 0.05, 0.05);
     }
     if(jud){                                                                       /* 重い鼓動 */
       fm(t, ch.root - 12, 1.1, 0.22, 1.0, 0.9, 0.05, 0.01);
