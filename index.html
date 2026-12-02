@@ -47,6 +47,24 @@ button.ghost{background:transparent}
 .day-actions button{flex:1;min-width:0;text-align:center;font-size:14px;padding:13px 10px}
 .btn-row button{flex:1}
 .version-label{text-align:center;color:var(--sub);font-size:12px;margin:14px 0 0}
+.cond-note{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--fact);border-radius:0 10px 10px 0;padding:9px 12px;font-size:13px;line-height:1.7;margin:0 0 12px}
+.cond-note .cn-mods{color:var(--muted);font-size:12px}
+.village-card{background:#2a2233;border:1px solid #5a4560;border-radius:12px;padding:12px;margin:0 0 12px}
+.village-card img{width:100%;aspect-ratio:5/2;object-fit:cover;display:block;border-radius:8px;margin:0 0 8px}
+.village-card .vc-title{font-size:14px;font-weight:700;color:var(--heard);margin-bottom:4px}
+.village-card .vc-text{font-size:13px;line-height:1.75}
+.village-card .vc-fx{font-size:12px;color:var(--muted);margin-top:4px}
+.alloc-summary{font-size:12.5px;line-height:1.75;color:var(--muted);margin:-2px 2px 8px}
+.alloc-summary b{color:var(--text)}
+.alloc-summary .tired{color:var(--danger);font-weight:700}
+.alloc-summary .fam{color:var(--good);font-weight:700}
+.batch-btn{text-align:center;font-size:13px;padding:10px;color:var(--muted)}
+.trump-box{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+.trump-box select{width:100%}
+.gal-item{border-top:1px solid var(--line);padding:10px 2px;font-size:13px;line-height:1.75}
+.gal-item:first-child{border-top:none}
+.gal-name{font-size:15px;font-weight:700}
+.gal-lock{color:var(--dim)}
 .member-line{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:10px 12px;font-size:13.5px;line-height:1.7;margin:0 0 12px}
 .help-img{width:100%;border-radius:10px;border:1px solid var(--line);display:block;margin:0 0 10px}
 .help-list{margin:0;padding-left:20px;line-height:1.85;font-size:14px}
@@ -168,8 +186,9 @@ select:last-child{margin-bottom:0}
     <p class="title-note">彼らは、なぜ退治されなければならなかったのか。<br>正解のない配分を、30日間くり返すゲームです。</p>
     <button class="primary" id="btn-start">はじめる</button>
     <button id="btn-continue" style="display:none">つづきから</button>
+    <button class="ghost" id="btn-title-gallery">結末図鑑</button>
     <div class="btn-row"><button class="ghost" id="btn-title-bgm">BGM： オン／オフ</button><button class="ghost" id="btn-title-help">遊び方</button></div>
-    <p class="version-label">ver. 1.7.1</p>
+    <p class="version-label">ver. 1.8.0</p>
   </div>
 
   <!-- 話の選択 -->
@@ -204,11 +223,14 @@ select:last-child{margin-bottom:0}
         <li><b>◯日目／退治まで あと◯日</b>：今日の日数と、残り日数です</li>
         <li><b>場面の絵</b>：集落の様子。残り日数で、夕景→夕闇→夜と変わります</li>
         <li><b>お知らせ（赤い枠）</b>：その日の状況。残り7日を切ると文面も変わります</li>
+        <li><b>川向こうの村では</b>：5・13・17・23・26日目の朝、村の動きが届きます。これまでの積み重ね次第で、中身と影響が変わります</li>
+        <li><b>今日の様子（青い線）</b>：晴れ・小雨・村の市などの、その日の条件です。効きやすい行動・効きにくい行動が変わります。何もない日もあります</li>
         <li><b>仲間の一言</b>：毎朝、誰かが状況に応じた一言を言います。ヒントでもあります</li>
-        <li><b>配分を変更／1日を過ごす</b>：左のボタンで今日の配分を開きます（もう一度押すと閉じます）。右のボタンで、今の配分のまま1日を過ごします</li>
+        <li><b>配分を変更／1日を過ごす</b>：左のボタンで今日の配分を開きます（もう一度押すと閉じます）。右のボタンで、今の配分のまま1日を過ごします。すぐ下の小さな文字が、今の配分で上がる数字です（「疲れ」が赤く出ていたら、配分を見直す合図です）</li>
         <li><b>退治の日の見通し</b>：判定に関わる数字を、絵で見せるカードです。<b>備えと大義のせめぎ合い</b>（割合のバーと差）、<b>伝承値</b>（記録＋目撃者の積み上げ。目安は40と70）、<b>交渉の条件</b>（接点の目安と噂の上限に線）が入っています</li>
         <li><b>食料と絆</b>：見通しカードの一番下に小さく表示されます。食料は毎日3ずつ減り、0になると絆が傷つきます</li>
         <li><b>今日の配分</b>：「配分を変更」を押すと、見通しの上に開きます。行動3つと担当を選ぶ場所で、方針ボタンで一括入力もできます。配分は前日のものを引き継ぐので、変えない日は開かずに1日を終えて構いません</li>
+        <li><b>3日まとめて過ごす</b>：今の配分のまま3日進めます。選ぶ出来事、村の動き、担当の休みがあると、そこで止まります</li>
         <li><b>これまでの記録</b>：過去の出来事と、村にどう伝わったかの一覧です</li>
       </ol>
     </div>
@@ -221,10 +243,23 @@ select:last-child{margin-bottom:0}
         <li>「実際に起きたこと」と「村に伝わった話」を見比べる。歪んで伝わると、噂と大義が大きく育ちます</li>
         <li>次の日へ。10日目・20日目・27日目には大きな節目があります</li>
       </ol>
+      <h3 style="margin-top:14px">疲れと慣れ</h3>
+      <ul class="help-list">
+        <li>同じ仲間に同じ担当を続けると、日数が数えられます（配分の欄に「◯日続けて」と出ます）</li>
+        <li><b>得手の担当</b>：3〜5日目は「慣れ」で効果+1。6日目からは「疲れ」で、1日ごとに−2ずつ下がっていきます</li>
+        <li><b>得手でない担当</b>：3日目から「疲れ」で、1日ごとに−2ずつ下がっていきます</li>
+        <li>担当を1日でも替える（別の仕事にする・外す）と、数え直しになります</li>
+      </ul>
+      <h3 style="margin-top:14px">切り札</h3>
+      <ul class="help-list">
+        <li>「祭りを開く」「村へ贈り物を届ける」「総出の普請」の3枚から、1話で2回まで使えます（同じ札は1回だけ）</li>
+        <li>配分を開くと、一番下で選べます。その日の配分に上乗せされますが、どの札にも代わりに失うものがあります</li>
+      </ul>
       <h3 style="margin-top:14px">ボタンと保存</h3>
       <ul class="help-list">
         <li><b>BGM</b>：音楽のオン／オフ。設定は端末に保存されます</li>
         <li><b>つづきから</b>：進行は自動で保存されます（同じ端末・同じブラウザの中だけです）</li>
+        <li><b>結末図鑑</b>：タイトル画面にあります。見た結末が記録され、まだ見ていない結末には手がかりが出ます</li>
         <li><b>タイトルへ戻る</b>：ゲーム画面の一番下にあります。進行は保存されたままです</li>
         <li><b>画面の向き</b>：このゲームは縦向き専用です。横向きにすると案内が表示されます</li>
       </ul>
@@ -232,6 +267,14 @@ select:last-child{margin-bottom:0}
     <button class="primary" id="btn-help-back">戻る</button>
   </div>
   <div id="lightbox"><img src="help-poster.jpg" alt="遊び方ポスター（拡大）"></div>
+
+  <!-- 結末図鑑 -->
+  <div class="screen" id="scr-gallery">
+    <div class="ep-head"><span class="ep-title">結末図鑑</span><span class="days-left" id="gal-count"></span></div>
+    <p class="small" style="margin:0 0 10px">見た結末が記録されます（この端末・このブラウザの中だけ）。まだ見ていない結末には、たどり着くための手がかりが出ます。</p>
+    <div class="card" id="gal-list"></div>
+    <button class="primary" id="btn-gallery-back">タイトルへ</button>
+  </div>
 
   <!-- ゲーム -->
   <div class="screen" id="scr-game">
@@ -245,6 +288,13 @@ select:last-child{margin-bottom:0}
     </div>
     <img class="scene-img" id="scene-game" src="scene-early.jpg" alt="鬼ヶ島の集落">
     <div class="notice" id="notice-box"></div>
+    <div class="village-card" id="village-card" style="display:none">
+      <img id="village-img" alt="川向こうの村" onerror="this.style.display='none'">
+      <div class="vc-title" id="village-title"></div>
+      <div class="vc-text" id="village-text"></div>
+      <div class="vc-fx" id="village-fx"></div>
+    </div>
+    <div class="cond-note" id="cond-note" style="display:none"></div>
     <div class="member-line" id="member-line"></div>
     <div class="crisis-note" id="crisis-note" style="display:none"></div>
 
@@ -252,12 +302,18 @@ select:last-child{margin-bottom:0}
       <button class="ghost" id="btn-alloc-toggle">配分を変更</button>
       <button class="primary" id="btn-endday-quick">1日を過ごす</button>
     </div>
+    <div class="alloc-summary" id="alloc-summary"></div>
     <div class="card" id="alloc-card" style="display:none">
       <h3>今日の配分（3つ選ぶ）</h3>
       <p class="small">配分は前日のものを引き継ぎます。変えたい所だけ直してください。方針ボタンで一括で埋めることもできます。担当は1日に1つまで。得意な担当（<span class="spec-mark">得手</span>）だと効果が上がります。どの配分にも得と損があり、正解はありません。</p>
       <div class="preset-row"><button class="ghost" data-preset="life">暮らし重視</button><button class="ghost" data-preset="prep">備え重視</button><button class="ghost" data-preset="legacy">残す重視</button></div>
       <div id="slots"></div>
-      <button class="primary" id="btn-endday">この配分で1日を終える</button>
+      <div class="trump-box">
+        <div class="slot-head">切り札 <span class="spec-mark" id="trump-left"></span></div>
+        <p class="small" style="margin:2px 0 6px">1話で2回まで、同じ札は1回だけ使える強い手です。使うと、その日の配分に上乗せされます。</p>
+        <select id="trump-sel"></select>
+      </div>
+      <button class="primary" id="btn-endday" style="margin-top:10px">この配分で1日を終える</button>
       <p class="member-note" id="member-notes"></p>
     </div>
 
@@ -306,6 +362,7 @@ select:last-child{margin-bottom:0}
       <div id="stats-village2"></div>
     </div>
 
+    <button class="ghost batch-btn" id="btn-batch">この配分で3日まとめて過ごす</button>
     <div class="card">
       <h3>これまでの記録</h3>
       <div id="log-list"><p class="dim">まだ記録はありません。</p></div>
@@ -332,6 +389,10 @@ select:last-child{margin-bottom:0}
   <div class="screen" id="scr-result">
     <div class="ep-head"><span class="ep-title" id="result-day">1日目</span></div>
     <img class="scene-img" id="scene-result" src="scene-early.jpg" alt="鬼ヶ島の集落">
+    <div class="card" id="result-multi" style="display:none">
+      <h3 id="result-multi-title"></h3>
+      <div id="result-multi-list"></div>
+    </div>
     <div class="card">
       <h3 id="result-event-title">出来事</h3>
       <div class="fact-box">
@@ -373,6 +434,7 @@ select:last-child{margin-bottom:0}
       <div class="box-label">この結末のあとの話</div>
       <div id="legend-new"></div>
     </div>
+    <p class="small" id="ending-gallery-note" style="text-align:center"></p>
     <div class="card">
       <h3>30日の記録</h3>
       <p class="delta" id="ending-stats"></p>
@@ -385,12 +447,14 @@ select:last-child{margin-bottom:0}
 <script>
 "use strict";
 const DATA =
-{"actions": [{"gain": 6, "id": "farm", "name": "畑と台所", "note": "食料を増やす", "specialty": "ume", "stat": "food", "system": "暮らす"}, {"gain": 5, "id": "care", "name": "集いの世話", "note": "絆を深める", "specialty": "gonta", "stat": "bond", "system": "暮らす"}, {"gain": 5, "id": "works", "name": "逃げ道と隠れ家", "note": "備えを固める", "specialty": "tetsu", "stat": "prep", "system": "備える"}, {"gain": 5, "id": "envoy", "name": "使者を出す", "note": "村との接点を増やす", "specialty": "hayate", "stat": "contact", "system": "備える"}, {"gain": 3, "gain2": 3, "id": "testimony", "name": "証言を集める", "note": "記録と目撃者を増やす", "specialty": "chiyo", "stat": "record", "stat2": "witness", "system": "残す"}, {"gain": 5, "id": "song", "name": "歌を残す", "note": "記録を増やす", "specialty": "suzu", "stat": "record", "system": "残す"}], "daily": {"causeGrowth": 1, "foodCost": 3, "foodEmptyBondLoss": 3}, "distortion": {"base": 50, "causeDistorted": 4, "causeTrue": 1, "floor": 20, "rumorDistorted": 3, "rumorTrue": 1}, "endings": [{"condition": "存続 かつ 伝承値70以上", "id": "another-side", "legend": "むかしむかし、あるところに、鬼の住む島がありました。村の若者が島へ渡ると、鬼たちは畑を耕し、子を育て、祭りの太鼓を打っていました。若者は刀を収めて帰り、こう言いました。『あそこにいたのは、鬼ではなかった』と。その話は、今も両方の村で語られています。", "name": "もう片側の話", "text": "桃太郎の一行は、島の手前で足を止めた。迎えたのは武器ではなく、集落の暮らしの記録と、実態を知る村人たちの証言だった。退治は行われなかった。集落は残り、村にはもう一つの話が残った。"}, {"condition": "存続 かつ 伝承値70未満", "id": "quiet-survival", "legend": "むかしむかし、あるところに、おじいさんとおばあさんがいました。川から流れてきた桃から生まれた桃太郎は、鬼ヶ島へ鬼退治に行きました。鬼は山の奥へ逃げ、宝物は村へ持ち帰られました。めでたし、めでたし。", "name": "静かな存続", "text": "桃太郎の一行は島へ渡ったが、集落の備えは固く、戦いは避けられた。鬼たちは生き延びた。けれど、村で語られる話は今までどおりだ。集落の本当の日々を知る者は、島の外にはいない。"}, {"condition": "生存未満 だが 交渉成立", "id": "shrink", "legendHigh": "むかしむかし、あるところに、鬼の住む島がありました。若者は鬼退治に行きましたが、島の鬼と話し合い、戦わずに帰りました。鬼の集落は小さくなりましたが、今も島の隅で暮らしています。村の古い歌には、その集落の祭りのことが残っているそうです。", "legendLow": "むかしむかし、あるところに、おじいさんとおばあさんがいました。桃太郎は鬼ヶ島へ行き、鬼と約束を交わして帰りました。鬼は島の隅へ移り、二度と村へは近づきませんでした。めでたし、めでたし。", "name": "縮んで生きる", "text": "使者の往復の末に、話し合いがついた。退治は延期され、規模も縮んだ。集落は住む場所を狭め、人数も減った。それでも、灯りは残った。"}, {"condition": "壊滅 かつ 伝承値40以上", "id": "song-remains", "legend": "むかしむかし、あるところに、鬼の住む島がありました。桃太郎は鬼を退治しました。けれど村には、奇妙な歌が残りました。鬼の祭りの歌だそうです。歌の中の鬼は、畑を耕し、迷子を送り、橋を直しています。どうしてそんな歌があるのか、誰も知りません。", "name": "歌だけが残る", "text": "集落は残らなかった。けれど、スズの歌とチヨの記録は、目撃した村人たちの口を伝って村に残った。祭りの夜、村のどこかで、鬼の歌を口ずさむ者がいる。"}, {"condition": "壊滅 かつ 伝承値40未満", "id": "onitaiji", "legend": "むかしむかし、あるところに、おじいさんとおばあさんがいました。川から流れてきた桃から生まれた桃太郎は、犬・猿・キジを連れて鬼ヶ島へ行き、悪い鬼を退治しました。宝物を持ち帰り、村は豊かになりました。めでたし、めでたし。", "name": "鬼退治", "text": "退治の日、集落は持ちこたえられなかった。残された30日の暮らしは、誰にも語られない。村に残ったのは、英雄の話だけだ。"}], "episode": {"actionsPerDay": 3, "community": "鬼ヶ島の集落", "days": 30, "heroSide": {"causeName": "鬼退治の大義", "name": "桃太郎の一行"}, "id": "momotaro", "intro": "鬼ヶ島の集落に、噂が届いた。川向こうの村で、桃から生まれた若者が鬼退治の支度をしているという。来るのは30日後。理由は、誰も本当のところを知らない。知っているのは、村で語られる「鬼」の話だけだ。あなたは集落の長。残された30日を、どう使うか。", "leaderRole": "集落の長", "notice": "桃太郎と名乗る若者が、犬・猿・キジを連れて鬼ヶ島へ向かう。退治の日まで、あと30日。", "subtitle": "鬼ヶ島の集落", "title": "桃太郎編"}, "events": [{"fact": "秋祭りに向けて、広場で太鼓の稽古をした。子らが代わる代わる撥を握る。", "heardDistorted": "鬼が戦の太鼓を打ち鳴らしている。", "heardTrue": "鬼の里で、祭りの太鼓の音がした。", "id": "taiko", "title": "太鼓の稽古", "effects": {}, "choices": [{"label": "祭りの稽古を続ける", "note": "絆+3。ただし噂が歪むと、余計に広まる", "fx": {"bond": 3}, "fxDistorted": {"rumor": 2}}, {"label": "今日は静かに過ごす", "note": "絆−2。その代わり、噂は歪まない", "fx": {"bond": -2}, "distort": "never"}]}, {"fact": "山で迷った村の子を見つけ、握り飯を持たせて里の近くまで送った。", "heardDistorted": "鬼が子を攫った。", "heardTrue": "鬼が、迷子の子を里へ送り届けた。", "id": "maigo", "title": "迷子の子", "effects": {}, "choices": [{"label": "里まで送り届ける", "note": "目撃者+3・接点+2、食料−2（弁当を持たせる）。噂は歪まない", "fx": {"contact": 2, "food": -2, "witness": 3}, "distort": "never", "setFlag": "maigo_sent"}, {"label": "集落のはずれまで送る", "note": "目撃者+1。噂の行方はいつも通り運次第", "fx": {"witness": 1}}]}, {"fact": "村の漁師と川で漁をし、獲物を半分ずつ分け合った。", "heardDistorted": "鬼が川を荒らし、魚を奪っている。", "heardTrue": "鬼と漁師が、川の獲物を分け合った。", "id": "kawa", "title": "川の漁", "effects": {}}, {"fact": "冬に備えて、皆で山へ薪を集めに行った。", "heardDistorted": "鬼が、武器にする木を集めている。", "heardTrue": "鬼が山で薪を集めていた。", "id": "takigi", "title": "薪集め", "effects": {}}, {"fact": "村の病人がいると聞き、熱さましの薬草を届けた。", "heardDistorted": "鬼が村に毒を盛ろうとしている。", "heardTrue": "鬼が、病人へ薬草を届けた。", "id": "kusuri", "title": "薬草", "effects": {}}, {"fact": "壊れかけた橋を見つけ、テツを中心に修繕を手伝った。", "heardDistorted": "鬼が、橋を落とす下見をしている。", "heardTrue": "鬼が橋直しを手伝った。", "id": "hashi", "title": "橋の修繕", "effects": {}}, {"fact": "猪に畑を荒らされ、夜の見回りを始めた。", "heardDistorted": "鬼が夜襲の訓練をしている。", "heardTrue": "鬼が畑の見回りをしている。", "id": "yoru", "title": "夜の見回り", "effects": {}, "choices": [{"label": "明かりを灯して見回る", "note": "備え+4。目立つので、噂の行方はいつも通り運次第", "fx": {"prep": 4}}, {"label": "明かりを消して見回る", "note": "備え+1・噂−2。噂は歪まない", "fx": {"prep": 1, "rumor": -2}, "distort": "never"}]}, {"fact": "今年は豊作だった。収穫を祝う支度をした。", "heardDistorted": "鬼が、戦の前の宴を開いている。", "heardTrue": "鬼の里は、今年は豊作らしい。", "id": "shukaku", "title": "収穫の祝い", "effects": {}}, {"fact": "子鬼たちが川で水遊びをし、大きな声で笑った。", "heardDistorted": "鬼が川を汚している。", "heardTrue": "鬼の子が、川で遊んでいた。", "id": "kodomo", "title": "子らの川遊び", "effects": {}}, {"fact": "行商人が集落に寄り、塩と布を置いていった。代金は干し魚で払った。", "heardDistorted": "鬼が武器を買い集めている。", "heardTrue": "行商人は、鬼の里にも寄るらしい。", "id": "akindo", "title": "行商人", "effects": {}, "choices": [{"label": "品物を買い、長く話す", "note": "食料−3・接点+5", "fx": {"food": -3, "contact": 5}, "setFlag": "akindo_trade"}, {"label": "話だけ聞いて見送る", "note": "接点+1。噂の行方はいつも通り運次第", "fx": {"contact": 1}}]}, {"fact": "畑を荒らした大猪を皆で仕留め、肉を集落中で分け合った。", "heardDistorted": "鬼が、戦の練習に獣を狩っている。", "heardTrue": "鬼が大猪を仕留めた。", "id": "inoshishi", "title": "大猪", "effects": {}, "choices": [{"label": "皆で仕留める", "note": "食料+7。柵が壊れて備え−2", "fx": {"food": 7, "prep": -2}}, {"label": "山へ追い返す", "note": "食料+1。噂の行方はいつも通り運次第", "fx": {"food": 1}}]}, {"fact": "大雨で小屋の屋根が傷み、皆で直した。濡れた薪は当分使えない。", "heardDistorted": "鬼の里は弱っている。今が好機だ。", "heardTrue": "鬼の里も、雨で困っているらしい。", "id": "ame", "title": "大雨", "effects": {}}, {"fact": "年寄りが一人亡くなり、集落で静かに葬った。夕方、送りの鐘が鳴った。", "heardDistorted": "鬼が集会の鐘を鳴らし、騒いでいる。", "heardTrue": "鬼の里で、葬いがあった。", "id": "tomurai", "title": "葬い", "effects": {}}, {"fact": "橋直しの礼にと、村の長へ干し魚を贈った。", "heardDistorted": "鬼が村の様子を探りに来た。", "heardTrue": "鬼から、干し魚が届いた。", "id": "okurimono", "title": "贈り物", "effects": {}, "choices": [{"label": "ありがたく受け取る", "note": "接点+4。噂が歪むと「貢ぎ物を強要」と伝わる", "fx": {"contact": 4}}, {"label": "丁重に断る", "note": "接点−2・目撃者+2。噂は歪まない", "fx": {"contact": -2, "witness": 2}, "distort": "never"}]}, {"id": "tegami", "title": "里からの便り", "requiresFlag": "maigo_sent", "afterDays": 4, "fact": "里まで送った子が、村で集落の話をしたらしい。数日後、川岸に、村の誰かが置いたらしい握り飯と、子どもの描いた鬼の絵が届いた。", "heardTrue": "鬼に送られた子が、村で鬼の話をしている。", "heardDistorted": "鬼が、子を懐柔して村に送り込んだ。", "effects": {"contact": 3, "witness": 2}}, {"id": "akindo2", "title": "行商人の噂", "requiresFlag": "akindo_trade", "afterDays": 5, "fact": "行商人が隣の村々で、鬼の集落の話をしているらしい。塩と布を売るついでに、集落の暮らしぶりも売り歩いている。", "heardTrue": "行商人が、鬼の里の暮らしを話して歩いている。", "heardDistorted": "行商人が、鬼の武器の話をして歩いている。", "effects": {"contact": 2}}], "initial": {"bond": 40, "cause": 10, "contact": 0, "food": 50, "prep": 0, "record": 0, "rumor": 0, "witness": 0}, "judgment": {"bondWeakLegendPenalty": 15, "bondWeakThreshold": 20, "legendPartial": 40, "legendStrong": 70, "negotiationContact": 40, "negotiationRumorMax": 45, "surviveComfortMargin": 25, "surviveMargin": 0}, "members": [{"id": "ume", "name": "ウメ", "note": "集落の台所と畑を預かる。誰の腹具合も知っている。", "role": "台所頭", "specialty": "farm"}, {"id": "gonta", "name": "ゴンタ", "note": "川漁の名人。村の市にも顔が利き、集いの場を作るのがうまい。", "role": "漁師", "specialty": "care"}, {"id": "tetsu", "name": "テツ", "note": "家も橋も直す職人。裏山の抜け道を全部知っている。", "role": "大工", "specialty": "works"}, {"id": "hayate", "name": "ハヤテ", "note": "集落一の俊足。村へ使いに出る役目を買って出た。", "role": "走り使い", "specialty": "envoy"}, {"id": "chiyo", "name": "チヨ", "note": "集落の昔を全部覚えている。その話には重みがある。", "role": "最年長", "specialty": "testimony"}, {"id": "suzu", "name": "スズ", "note": "祭りの歌を歌い継ぐ若者。出来事を歌にするのが仕事。", "role": "歌い手", "specialty": "song"}], "originalLegend": "むかしむかし、あるところに、おじいさんとおばあさんがいました。川から流れてきた大きな桃から生まれた桃太郎は、悪い鬼を退治するため、犬・猿・キジを連れて鬼ヶ島へ行きました。鬼は降参し、宝物を差し出しました。桃太郎は宝物を持ち帰り、おじいさんとおばあさんと幸せに暮らしました。めでたし、めでたし。", "specialtyBonus": 2, "milestones": {"10": {"id": "ms10", "milestone": true, "title": "偵察の若者", "fact": "昼下がり、裏山の抜け道の近くで、村の若者が見つかった。島の様子を探りに来たらしい。若者は震えながら、集落を見回している。", "heardTrue": "島へ探りに行った若者が、鬼の集落を見て帰ってきた。", "heardDistorted": "鬼が、村の若者を捕えた。", "choices": [{"label": "捕えず、集落を案内して返す", "note": "目撃者+5・接点+3。ただし備えの様子も見られる（備え−3）。噂は歪まない", "fx": {"witness": 5, "contact": 3, "prep": -3}, "distort": "never"}, {"label": "気づかぬふりをして、帰す", "note": "何も起きない。噂の行方はいつも通り運次第", "fx": {}}, {"label": "追い払う", "note": "絆+2・備え+2。ただし噂+3・大義+2", "fx": {"bond": 2, "prep": 2, "rumor": 3, "cause": 2}}]}, "20": {"id": "ms20", "milestone": true, "title": "最後の知らせ", "fact": "村から使者が来た。「宝物を差し出し、島を明け渡せば、退治はしない」――英雄側の最後の知らせだという。集落に、ざわめきが広がる。", "heardTrue": "村が、鬼に最後の知らせを送った。", "heardDistorted": "鬼が、村の知らせを無視した。", "choices": [{"label": "使者を迎え、話し合う", "note": "接点+6。噂の行方はいつも通り運次第", "fx": {"contact": 6}}, {"label": "知らせを集落に伏せる", "note": "噂−3。ただし絆−3（隠し事は後で響く）。噂は歪まない", "fx": {"rumor": -3, "bond": -3}, "distort": "never"}, {"label": "集落に公表し、備えを固める", "note": "絆+3・備え+4。噂+2", "fx": {"bond": 3, "prep": 4, "rumor": 2}}]}, "27": {"id": "ms27", "milestone": true, "title": "嵐の夜", "fact": "嵐が島を襲った。柵は倒れ、食料庫の屋根が飛んだ。明け方、集落は泥まみれで静まり返っている。", "heardTrue": "鬼の里が、嵐で壊れたらしい。", "heardDistorted": "鬼の里は嵐で弱っている。今が好機だ。", "choices": [{"label": "夜通し、家と柵を直す", "note": "備え+6。皆が疲れて絆−2", "fx": {"prep": 6, "bond": -2}}, {"label": "食料庫を優先して守る", "note": "食料+5。柵は直らず備え−3", "fx": {"food": 5, "prep": -3}}, {"label": "記録と歌を、隠れ家へ移す", "note": "記録+4・目撃者+1。備え−2", "fx": {"record": 4, "witness": 1, "prep": -2}}]}}, "memberLines": [{"member": "ume", "cond": {"dayMax": 5}, "text": "長、畑は任せて。あんたは皆の顔を見てやって。"}, {"member": "tetsu", "cond": {"dayMin": 6, "dayMax": 12}, "text": "抜け道は三つ仕上げた。……使う日が来なきゃいいがな。"}, {"member": "chiyo", "cond": {"dayMin": 15, "dayMax": 20}, "text": "昔もな、こういうことはあった。語り継がれる側は、いつも黙っておった。"}, {"member": "hayate", "cond": {"stat": "contact", "gte": 20}, "text": "村の衆、少しは耳を貸すようになってきた。悪くない手応えだ。"}, {"member": "chiyo", "cond": {"stat": "record", "gte": 30}, "text": "記録は増えた。あとは、これを読む者がいるかどうかだ。"}, {"member": "gonta", "cond": {"stat": "food", "lte": 25}, "text": "長、食い物の心配はするな。川はまだ俺たちのもんだ。"}, {"member": "ume", "cond": {"stat": "bond", "gte": 60}, "text": "皆、よくやってる。あんたの配分のおかげだよ。"}, {"member": "suzu", "cond": {"stat": "rumor", "gte": 40}, "text": "村の歌では、もう私たちが化け物になってるって。……歌い返してやる。"}, {"member": "suzu", "cond": {"dayMin": 20}, "text": "祭りの歌、新しい節ができたよ。……笑いながら歌える日が来るといいな。"}, {"member": "hayate", "cond": {"dayMin": 25}, "text": "川向こう、松明の数が増えた。……近いぞ。"}]}
+{"actions": [{"gain": 6, "id": "farm", "name": "畑と台所", "note": "食料を増やす", "specialty": "ume", "stat": "food", "system": "暮らす"}, {"gain": 5, "id": "care", "name": "集いの世話", "note": "絆を深める", "specialty": "gonta", "stat": "bond", "system": "暮らす"}, {"gain": 5, "id": "works", "name": "逃げ道と隠れ家", "note": "備えを固める", "specialty": "tetsu", "stat": "prep", "system": "備える"}, {"gain": 5, "id": "envoy", "name": "使者を出す", "note": "村との接点を増やす", "specialty": "hayate", "stat": "contact", "system": "備える"}, {"gain": 3, "gain2": 3, "id": "testimony", "name": "証言を集める", "note": "記録と目撃者を増やす", "specialty": "chiyo", "stat": "record", "stat2": "witness", "system": "残す"}, {"gain": 5, "id": "song", "name": "歌を残す", "note": "記録を増やす", "specialty": "suzu", "stat": "record", "system": "残す"}], "daily": {"causeGrowth": 1, "foodCost": 3, "foodEmptyBondLoss": 3}, "distortion": {"base": 50, "causeDistorted": 4, "causeTrue": 1, "floor": 20, "rumorDistorted": 3, "rumorTrue": 1}, "endings": [{"condition": "存続 かつ 伝承値70以上", "id": "another-side", "legend": "むかしむかし、あるところに、鬼の住む島がありました。村の若者が島へ渡ると、鬼たちは畑を耕し、子を育て、祭りの太鼓を打っていました。若者は刀を収めて帰り、こう言いました。『あそこにいたのは、鬼ではなかった』と。その話は、今も両方の村で語られています。", "name": "もう片側の話", "text": "桃太郎の一行は、島の手前で足を止めた。迎えたのは武器ではなく、集落の暮らしの記録と、実態を知る村人たちの証言だった。退治は行われなかった。集落は残り、村にはもう一つの話が残った。", "hint": "集落を守り抜いたうえで、記録と目撃者を70以上積み上げる"}, {"condition": "存続 かつ 伝承値70未満", "id": "quiet-survival", "legend": "むかしむかし、あるところに、おじいさんとおばあさんがいました。川から流れてきた桃から生まれた桃太郎は、鬼ヶ島へ鬼退治に行きました。鬼は山の奥へ逃げ、宝物は村へ持ち帰られました。めでたし、めでたし。", "name": "静かな存続", "text": "桃太郎の一行は島へ渡ったが、集落の備えは固く、戦いは避けられた。鬼たちは生き延びた。けれど、村で語られる話は今までどおりだ。集落の本当の日々を知る者は、島の外にはいない。", "hint": "集落を守り抜く。伝承値は気にしなくてよい"}, {"condition": "生存未満 だが 交渉成立", "id": "shrink", "legendHigh": "むかしむかし、あるところに、鬼の住む島がありました。若者は鬼退治に行きましたが、島の鬼と話し合い、戦わずに帰りました。鬼の集落は小さくなりましたが、今も島の隅で暮らしています。村の古い歌には、その集落の祭りのことが残っているそうです。", "legendLow": "むかしむかし、あるところに、おじいさんとおばあさんがいました。桃太郎は鬼ヶ島へ行き、鬼と約束を交わして帰りました。鬼は島の隅へ移り、二度と村へは近づきませんでした。めでたし、めでたし。", "name": "縮んで生きる", "text": "使者の往復の末に、話し合いがついた。退治は延期され、規模も縮んだ。集落は住む場所を狭め、人数も減った。それでも、灯りは残った。", "hint": "備えが足りなくても、接点を40以上にし、噂を45以下に抑える"}, {"condition": "壊滅 かつ 伝承値40以上", "id": "song-remains", "legend": "むかしむかし、あるところに、鬼の住む島がありました。桃太郎は鬼を退治しました。けれど村には、奇妙な歌が残りました。鬼の祭りの歌だそうです。歌の中の鬼は、畑を耕し、迷子を送り、橋を直しています。どうしてそんな歌があるのか、誰も知りません。", "name": "歌だけが残る", "text": "集落は残らなかった。けれど、スズの歌とチヨの記録は、目撃した村人たちの口を伝って村に残った。祭りの夜、村のどこかで、鬼の歌を口ずさむ者がいる。", "hint": "集落は守れなくても、伝承値を40以上残す"}, {"condition": "壊滅 かつ 伝承値40未満", "id": "onitaiji", "legend": "むかしむかし、あるところに、おじいさんとおばあさんがいました。川から流れてきた桃から生まれた桃太郎は、犬・猿・キジを連れて鬼ヶ島へ行き、悪い鬼を退治しました。宝物を持ち帰り、村は豊かになりました。めでたし、めでたし。", "name": "鬼退治", "text": "退治の日、集落は持ちこたえられなかった。残された30日の暮らしは、誰にも語られない。村に残ったのは、英雄の話だけだ。", "hint": "備えも交渉も伝承も、どれも足りないまま退治の日を迎える"}], "episode": {"actionsPerDay": 3, "community": "鬼ヶ島の集落", "days": 30, "heroSide": {"causeName": "鬼退治の大義", "name": "桃太郎の一行"}, "id": "momotaro", "intro": "鬼ヶ島の集落に、噂が届いた。川向こうの村で、桃から生まれた若者が鬼退治の支度をしているという。来るのは30日後。理由は、誰も本当のところを知らない。知っているのは、村で語られる「鬼」の話だけだ。あなたは集落の長。残された30日を、どう使うか。", "leaderRole": "集落の長", "notice": "桃太郎と名乗る若者が、犬・猿・キジを連れて鬼ヶ島へ向かう。退治の日まで、あと30日。", "subtitle": "鬼ヶ島の集落", "title": "桃太郎編"}, "events": [{"fact": "秋祭りに向けて、広場で太鼓の稽古をした。子らが代わる代わる撥を握る。", "heardDistorted": "鬼が戦の太鼓を打ち鳴らしている。", "heardTrue": "鬼の里で、祭りの太鼓の音がした。", "id": "taiko", "title": "太鼓の稽古", "effects": {}, "choices": [{"label": "祭りの稽古を続ける", "note": "絆+3。ただし噂が歪むと、余計に広まる", "fx": {"bond": 3}, "fxDistorted": {"rumor": 2}, "setFlag": "taiko_practice"}, {"label": "今日は静かに過ごす", "note": "絆−2。その代わり、噂は歪まない", "fx": {"bond": -2}, "distort": "never"}]}, {"fact": "山で迷った村の子を見つけ、握り飯を持たせて里の近くまで送った。", "heardDistorted": "鬼が子を攫った。", "heardTrue": "鬼が、迷子の子を里へ送り届けた。", "id": "maigo", "title": "迷子の子", "effects": {}, "choices": [{"label": "里まで送り届ける", "note": "目撃者+3・接点+2、食料−2（弁当を持たせる）。噂は歪まない", "fx": {"contact": 2, "food": -2, "witness": 3}, "distort": "never", "setFlag": "maigo_sent"}, {"label": "集落のはずれまで送る", "note": "目撃者+1。噂の行方はいつも通り運次第", "fx": {"witness": 1}}]}, {"fact": "村の漁師と川で漁をし、獲物を半分ずつ分け合った。", "heardDistorted": "鬼が川を荒らし、魚を奪っている。", "heardTrue": "鬼と漁師が、川の獲物を分け合った。", "id": "kawa", "title": "川の漁", "effects": {}}, {"fact": "冬に備えて、皆で山へ薪を集めに行った。", "heardDistorted": "鬼が、武器にする木を集めている。", "heardTrue": "鬼が山で薪を集めていた。", "id": "takigi", "title": "薪集め", "effects": {}}, {"fact": "村の病人がいると聞き、熱さましの薬草を届けた。", "heardDistorted": "鬼が村に毒を盛ろうとしている。", "heardTrue": "鬼が、病人へ薬草を届けた。", "id": "kusuri", "title": "薬草", "effects": {}}, {"fact": "壊れかけた橋を見つけ、テツを中心に修繕を手伝った。", "heardDistorted": "鬼が、橋を落とす下見をしている。", "heardTrue": "鬼が橋直しを手伝った。", "id": "hashi", "title": "橋の修繕", "effects": {}}, {"fact": "猪に畑を荒らされ、夜の見回りを始めた。", "heardDistorted": "鬼が夜襲の訓練をしている。", "heardTrue": "鬼が畑の見回りをしている。", "id": "yoru", "title": "夜の見回り", "effects": {}, "choices": [{"label": "明かりを灯して見回る", "note": "備え+4。目立つので、噂の行方はいつも通り運次第", "fx": {"prep": 4}}, {"label": "明かりを消して見回る", "note": "備え+1・噂−2。噂は歪まない", "fx": {"prep": 1, "rumor": -2}, "distort": "never", "setFlag": "yoru_dark"}]}, {"fact": "今年は豊作だった。収穫を祝う支度をした。", "heardDistorted": "鬼が、戦の前の宴を開いている。", "heardTrue": "鬼の里は、今年は豊作らしい。", "id": "shukaku", "title": "収穫の祝い", "effects": {}}, {"fact": "子鬼たちが川で水遊びをし、大きな声で笑った。", "heardDistorted": "鬼が川を汚している。", "heardTrue": "鬼の子が、川で遊んでいた。", "id": "kodomo", "title": "子らの川遊び", "effects": {}}, {"fact": "行商人が集落に寄り、塩と布を置いていった。代金は干し魚で払った。", "heardDistorted": "鬼が武器を買い集めている。", "heardTrue": "行商人は、鬼の里にも寄るらしい。", "id": "akindo", "title": "行商人", "effects": {}, "choices": [{"label": "品物を買い、長く話す", "note": "食料−3・接点+5", "fx": {"food": -3, "contact": 5}, "setFlag": "akindo_trade"}, {"label": "話だけ聞いて見送る", "note": "接点+1。噂の行方はいつも通り運次第", "fx": {"contact": 1}}]}, {"fact": "畑を荒らした大猪を皆で仕留め、肉を集落中で分け合った。", "heardDistorted": "鬼が、戦の練習に獣を狩っている。", "heardTrue": "鬼が大猪を仕留めた。", "id": "inoshishi", "title": "大猪", "effects": {}, "choices": [{"label": "皆で仕留める", "note": "食料+7。柵が壊れて備え−2", "fx": {"food": 7, "prep": -2}, "setFlag": "inoshishi_hunt"}, {"label": "山へ追い返す", "note": "食料+1。噂の行方はいつも通り運次第", "fx": {"food": 1}}]}, {"fact": "大雨で小屋の屋根が傷み、皆で直した。濡れた薪は当分使えない。", "heardDistorted": "鬼の里は弱っている。今が好機だ。", "heardTrue": "鬼の里も、雨で困っているらしい。", "id": "ame", "title": "大雨", "effects": {}}, {"fact": "年寄りが一人亡くなり、集落で静かに葬った。夕方、送りの鐘が鳴った。", "heardDistorted": "鬼が集会の鐘を鳴らし、騒いでいる。", "heardTrue": "鬼の里で、葬いがあった。", "id": "tomurai", "title": "葬い", "effects": {}}, {"fact": "橋直しの礼にと、村の長へ干し魚を贈った。", "heardDistorted": "鬼が村の様子を探りに来た。", "heardTrue": "鬼から、干し魚が届いた。", "id": "okurimono", "title": "贈り物", "effects": {}, "choices": [{"label": "ありがたく受け取る", "note": "接点+4。噂が歪むと「貢ぎ物を強要」と伝わる", "fx": {"contact": 4}}, {"label": "丁重に断る", "note": "接点−2・目撃者+2。噂は歪まない", "fx": {"contact": -2, "witness": 2}, "distort": "never", "setFlag": "okuri_decline"}]}, {"id": "tegami", "title": "里からの便り", "requiresFlag": "maigo_sent", "afterDays": 4, "fact": "里まで送った子が、村で集落の話をしたらしい。数日後、川岸に、村の誰かが置いたらしい握り飯と、子どもの描いた鬼の絵が届いた。", "heardTrue": "鬼に送られた子が、村で鬼の話をしている。", "heardDistorted": "鬼が、子を懐柔して村に送り込んだ。", "effects": {"contact": 3, "witness": 2}}, {"id": "akindo2", "title": "行商人の噂", "requiresFlag": "akindo_trade", "afterDays": 5, "fact": "行商人が隣の村々で、鬼の集落の話をしているらしい。塩と布を売るついでに、集落の暮らしぶりも売り歩いている。", "heardTrue": "行商人が、鬼の里の暮らしを話して歩いている。", "heardDistorted": "行商人が、鬼の武器の話をして歩いている。", "effects": {"contact": 2}}, {"id": "matsuri_day", "title": "祭りの日", "requiresFlag": "taiko_practice", "afterDays": 4, "fact": "稽古を重ねた太鼓が、祭りの夜に鳴り響いた。子らが撥を振るうたび、広場に笑いが起きる。", "heardTrue": "鬼の島から、楽しげな祭りの音が聞こえた。", "heardDistorted": "鬼が、夜通し戦の太鼓を打っていた。", "effects": {}, "choices": [{"label": "村の者も招く", "note": "目撃者+4・接点+2、食料−4。噂は歪まない", "fx": {"witness": 4, "contact": 2, "food": -4}, "distort": "never"}, {"label": "集落だけで祝う", "note": "絆+4。噂の行方はいつも通り運次第", "fx": {"bond": 4}}]}, {"id": "ashiato", "title": "暗がりの足跡", "requiresFlag": "yoru_dark", "afterDays": 5, "fact": "裏山の抜け道の手前で、村の者の足跡が見つかった。暗がりの中、道を見つけられずに引き返したらしい。", "heardTrue": "島を探りに行った者が、道に迷って帰ってきた。", "heardDistorted": "鬼の島には、人を迷わせる妖術がかかっている。", "effects": {"prep": 3}}, {"id": "kegawa", "title": "猪の毛皮", "requiresFlag": "inoshishi_hunt", "afterDays": 4, "fact": "仕留めた大猪の毛皮が、ようやく乾いた。見事な一枚だ。", "heardTrue": "鬼の島で、大きな猪の毛皮がなめされた。", "heardDistorted": "鬼が、獣の皮をまとって村を脅かそうとしている。", "effects": {}, "choices": [{"label": "村の市で売る", "note": "接点+4・食料+3。噂の行方はいつも通り運次第", "fx": {"contact": 4, "food": 3}}, {"label": "冬支度にとっておく", "note": "絆+3・備え+2。噂は歪まない", "fx": {"bond": 3, "prep": 2}, "distort": "never"}]}, {"id": "saihou", "title": "贈り主の再訪", "requiresFlag": "okuri_decline", "afterDays": 5, "fact": "贈り物を断った村人が、また島へやってきた。「あんたらが受け取らん理由を、確かめに来た」と言う。", "heardTrue": "鬼は、施しを受けない律儀な者たちだという。", "heardDistorted": "鬼が、村人の贈り物を突き返した。", "effects": {"contact": 3, "witness": 2}}], "initial": {"bond": 40, "cause": 10, "contact": 0, "food": 50, "prep": 0, "record": 0, "rumor": 0, "witness": 0}, "judgment": {"bondWeakLegendPenalty": 15, "bondWeakThreshold": 20, "legendPartial": 40, "legendStrong": 70, "negotiationContact": 40, "negotiationRumorMax": 45, "surviveComfortMargin": 25, "surviveMargin": 0}, "members": [{"id": "ume", "name": "ウメ", "note": "集落の台所と畑を預かる。誰の腹具合も知っている。", "role": "台所頭", "specialty": "farm"}, {"id": "gonta", "name": "ゴンタ", "note": "川漁の名人。村の市にも顔が利き、集いの場を作るのがうまい。", "role": "漁師", "specialty": "care"}, {"id": "tetsu", "name": "テツ", "note": "家も橋も直す職人。裏山の抜け道を全部知っている。", "role": "大工", "specialty": "works"}, {"id": "hayate", "name": "ハヤテ", "note": "集落一の俊足。村へ使いに出る役目を買って出た。", "role": "走り使い", "specialty": "envoy"}, {"id": "chiyo", "name": "チヨ", "note": "集落の昔を全部覚えている。その話には重みがある。", "role": "最年長", "specialty": "testimony"}, {"id": "suzu", "name": "スズ", "note": "祭りの歌を歌い継ぐ若者。出来事を歌にするのが仕事。", "role": "歌い手", "specialty": "song"}], "originalLegend": "むかしむかし、あるところに、おじいさんとおばあさんがいました。川から流れてきた大きな桃から生まれた桃太郎は、悪い鬼を退治するため、犬・猿・キジを連れて鬼ヶ島へ行きました。鬼は降参し、宝物を差し出しました。桃太郎は宝物を持ち帰り、おじいさんとおばあさんと幸せに暮らしました。めでたし、めでたし。", "specialtyBonus": 2, "milestones": {"10": {"id": "ms10", "milestone": true, "title": "偵察の若者", "fact": "昼下がり、裏山の抜け道の近くで、村の若者が見つかった。島の様子を探りに来たらしい。若者は震えながら、集落を見回している。", "heardTrue": "島へ探りに行った若者が、鬼の集落を見て帰ってきた。", "heardDistorted": "鬼が、村の若者を捕えた。", "choices": [{"label": "捕えず、集落を案内して返す", "note": "目撃者+5・接点+3。ただし備えの様子も見られる（備え−3）。噂は歪まない", "fx": {"witness": 5, "contact": 3, "prep": -3}, "distort": "never"}, {"label": "気づかぬふりをして、帰す", "note": "何も起きない。噂の行方はいつも通り運次第", "fx": {}}, {"label": "追い払う", "note": "絆+2・備え+2。ただし噂+3・大義+2", "fx": {"bond": 2, "prep": 2, "rumor": 3, "cause": 2}}]}, "20": {"id": "ms20", "milestone": true, "title": "最後の知らせ", "fact": "村から使者が来た。「宝物を差し出し、島を明け渡せば、退治はしない」――英雄側の最後の知らせだという。集落に、ざわめきが広がる。", "heardTrue": "村が、鬼に最後の知らせを送った。", "heardDistorted": "鬼が、村の知らせを無視した。", "choices": [{"label": "使者を迎え、話し合う", "note": "接点+6。噂の行方はいつも通り運次第", "fx": {"contact": 6}}, {"label": "知らせを集落に伏せる", "note": "噂−3。ただし絆−3（隠し事は後で響く）。噂は歪まない", "fx": {"rumor": -3, "bond": -3}, "distort": "never"}, {"label": "集落に公表し、備えを固める", "note": "絆+3・備え+4。噂+2", "fx": {"bond": 3, "prep": 4, "rumor": 2}}]}, "27": {"id": "ms27", "milestone": true, "title": "嵐の夜", "fact": "嵐が島を襲った。柵は倒れ、食料庫の屋根が飛んだ。明け方、集落は泥まみれで静まり返っている。", "heardTrue": "鬼の里が、嵐で壊れたらしい。", "heardDistorted": "鬼の里は嵐で弱っている。今が好機だ。", "choices": [{"label": "夜通し、家と柵を直す", "note": "備え+6。皆が疲れて絆−2", "fx": {"prep": 6, "bond": -2}}, {"label": "食料庫を優先して守る", "note": "食料+5。柵は直らず備え−3", "fx": {"food": 5, "prep": -3}}, {"label": "記録と歌を、隠れ家へ移す", "note": "記録+4・目撃者+1。備え−2", "fx": {"record": 4, "witness": 1, "prep": -2}}]}}, "memberLines": [{"member": "ume", "cond": {"dayMax": 5}, "text": "長、畑は任せて。あんたは皆の顔を見てやって。"}, {"member": "tetsu", "cond": {"dayMin": 6, "dayMax": 12}, "text": "抜け道は三つ仕上げた。……使う日が来なきゃいいがな。"}, {"member": "chiyo", "cond": {"dayMin": 15, "dayMax": 20}, "text": "昔もな、こういうことはあった。語り継がれる側は、いつも黙っておった。"}, {"member": "hayate", "cond": {"stat": "contact", "gte": 20}, "text": "村の衆、少しは耳を貸すようになってきた。悪くない手応えだ。"}, {"member": "chiyo", "cond": {"stat": "record", "gte": 30}, "text": "記録は増えた。あとは、これを読む者がいるかどうかだ。"}, {"member": "gonta", "cond": {"stat": "food", "lte": 25}, "text": "長、食い物の心配はするな。川はまだ俺たちのもんだ。"}, {"member": "ume", "cond": {"stat": "bond", "gte": 60}, "text": "皆、よくやってる。あんたの配分のおかげだよ。"}, {"member": "suzu", "cond": {"stat": "rumor", "gte": 40}, "text": "村の歌では、もう私たちが化け物になってるって。……歌い返してやる。"}, {"member": "suzu", "cond": {"dayMin": 20}, "text": "祭りの歌、新しい節ができたよ。……笑いながら歌える日が来るといいな。"}, {"member": "hayate", "cond": {"dayMin": 25}, "text": "川向こう、松明の数が増えた。……近いぞ。"}], "conditions": {"chance": 70, "list": [{"id": "hare", "name": "晴れ", "text": "よく晴れた。畑仕事がはかどる。", "mods": {"farm": 3}}, {"id": "kosame", "name": "小雨", "text": "朝から小雨。外の普請は進まないが、家で歌うにはいい日だ。", "mods": {"farm": -2, "works": -2, "song": 3}}, {"id": "ichi", "name": "村の市", "text": "川向こうの村で市が立つ。人の行き来が多い。", "mods": {"envoy": 3}, "distortMod": -10}, {"id": "tabibito", "name": "旅人", "text": "島に旅人が流れ着いた。集落の話を聞かせてくれと言う。", "mods": {"testimony": 2}}, {"id": "kiri", "name": "霧", "text": "深い霧。村から島の姿は見えにくい。普請には好都合だが、噂は形を変えやすい。", "mods": {"works": 2}, "distortMod": 10}, {"id": "horyo", "name": "豊漁", "text": "川に魚が上がってきた。黙っていても食卓がにぎわう。", "bonus": {"food": 4}}, {"id": "yoriai", "name": "寄り合いの日", "text": "集落の寄り合いの日。皆が広場に集まる。", "mods": {"care": 3}}]}, "fatigue": {"familiarFrom": 3, "familiarBonus": 1, "tiredFromSpecialist": 6, "tiredFromOther": 3, "tiredPenalty": 2}, "trumps": {"uses": 2, "list": [{"id": "matsuri", "name": "祭りを開く", "note": "絆+8・記録+4・目撃者+3、食料−10", "fx": {"bond": 8, "record": 4, "witness": 3, "food": -10}}, {"id": "zoyo", "name": "村へ贈り物を届ける", "note": "接点+8・噂−5、食料−8", "fx": {"contact": 8, "rumor": -5, "food": -8}}, {"id": "fushin", "name": "総出の普請", "note": "備え+10、絆−6", "fx": {"prep": 10, "bond": -6}}]}, "villageEvents": [{"day": 5, "title": "村の絵巻", "image": "village-day.jpg", "variants": [{"cond": {"stat": "rumor", "gte": 10}, "text": "村の絵師が鬼退治の絵巻を描きはじめた。絵の中の鬼は、角と牙をむき出しにしている。", "fx": {"cause": 3}}, {"text": "村の絵師が鬼退治の絵巻を描きはじめた。けれど絵の中の島には、なぜか畑と家が描き込まれている。", "fx": {"record": 2}}]}, {"day": 13, "title": "お供の支度", "image": "village-day.jpg", "variants": [{"cond": {"stat": "contact", "gte": 20}, "text": "犬を連れた男が、村はずれでハヤテに道を尋ねた。鬼の使いと知って、男は少し黙りこんだ。", "fx": {"cause": 1, "contact": 2}}, {"text": "犬・猿・キジが、桃太郎のもとに揃ったという。村は祝いの空気に包まれている。", "fx": {"cause": 3}}]}, {"day": 17, "title": "寺子屋の子ら", "image": "village-day.jpg", "variants": [{"cond": {"stat": "witness", "gte": 18}, "text": "寺子屋で、子らが言い合っている。「島の鬼は、迷子を送ってくれたんだって」", "fx": {"rumor": -3}}, {"text": "寺子屋の子らが鬼ごっこをしている。鬼役の子は、最後に必ず退治される。", "fx": {"rumor": 2}}]}, {"day": 23, "title": "刀を研ぐ音", "image": "village-night.jpg", "variants": [{"cond": {"margin": 0}, "text": "村の鍛冶場で、夜通し刀が研がれている。島の抜け道の噂を聞いて、一行は策を練り直しているらしい。", "fx": {}}, {"text": "村の鍛冶場で、夜通し刀が研がれている。一行の士気は高い。", "fx": {"cause": 3}}]}, {"day": 26, "title": "村の長老", "image": "village-night.jpg", "variants": [{"cond": {"stat": "record", "gte": 35}, "text": "村の長老が、出立を前にした若者たちの前で、島の祭りの歌を口ずさんだ。「わしの若い頃は、あの歌が川を渡って聞こえてきたもんじゃ」", "fx": {"cause": -3}}, {"text": "村の長老が、出立を前にした若者たちに言った。「鬼に情けは無用じゃ」", "fx": {"cause": 2}}]}]}
 ;
 
 /* ============ 状態管理 ============ */
 const SAVE_KEY = "the-hunted-save-v1";
 const BGM_KEY = "the-hunted-bgm";
+const ENDINGS_KEY = "the-hunted-endings";
+const FT = DATA.fatigue, TR = DATA.trumps, CD = DATA.conditions;
 const EP = DATA.episode, INIT = DATA.initial, J = DATA.judgment, D = DATA.daily, DZ = DATA.distortion;
 const STAT_DEFS = [
   {k:"food", nm:"食料"}, {k:"bond", nm:"絆"}, {k:"prep", nm:"備え"},
@@ -405,7 +469,7 @@ function save(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(S)); }catch(
 function loadSave(){ try{ const r = localStorage.getItem(SAVE_KEY); return r ? JSON.parse(r) : null; }catch(e){ return null; } }
 function clearSave(){ try{ localStorage.removeItem(SAVE_KEY); }catch(e){} }
 function newGame(){
-  S = { day:1, stats:Object.assign({}, INIT), usedEvents:[], log:[], last:null, endingId:null, alloc:null, pending:null, flags:{}, linesSeen:[], dayState:null, todayLine:null, crisisCount:0, lastCrisisDay:0 };
+  S = { day:1, stats:Object.assign({}, INIT), usedEvents:[], log:[], last:null, endingId:null, alloc:null, pending:null, flags:{}, linesSeen:[], dayState:null, todayLine:null, crisisCount:0, lastCrisisDay:0, streak:{}, trumpsUsed:[], villageDone:[], prevCond:null, batch:null };
   save();
 }
 function $(id){ return document.getElementById(id); }
@@ -493,8 +557,56 @@ function ensureDayState(){
     S.crisisCount = (S.crisisCount || 0) + 1;
     S.lastCrisisDay = S.day;
   }
-  S.dayState = { day: S.day, sick: sick };
+  let cond = null;
+  if(S.day > 1 && Math.random() * 100 < CD.chance){
+    const pool = CD.list.filter(c => c.id !== S.prevCond);
+    cond = pool[Math.floor(Math.random() * pool.length)].id;
+  }
+  S.prevCond = cond;
+  let village = null;
+  S.villageDone = S.villageDone || [];
+  const ve = (DATA.villageEvents || []).find(v => v.day === S.day);
+  if(ve && !S.villageDone.includes(ve.day)){
+    const vr = ve.variants.find(x => condOk(x.cond)) || ve.variants[ve.variants.length - 1];
+    Object.keys(vr.fx || {}).forEach(k => { S.stats[k] = clamp(S.stats[k] + vr.fx[k]); });
+    S.villageDone.push(ve.day);
+    village = { title: ve.title, image: ve.image, text: vr.text, fx: vr.fx || {} };
+  }
+  S.dayState = { day: S.day, sick: sick, cond: cond, village: village };
   save();
+}
+function condOk(c){
+  if(!c) return true;
+  const st = S.stats;
+  if(c.margin != null) return (st.prep - st.cause) >= c.margin;
+  if(c.gte != null && st[c.stat] < c.gte) return false;
+  if(c.lte != null && st[c.stat] > c.lte) return false;
+  return true;
+}
+function todayCond(){
+  const id = S.dayState && S.dayState.day === S.day ? S.dayState.cond : null;
+  return id ? CD.list.find(c => c.id === id) : null;
+}
+function fxText(fx){
+  return Object.keys(fx).filter(k => fx[k]).map(k => STAT_NAMES[k] + " " + (fx[k] > 0 ? "+" : "−") + Math.abs(fx[k])).join("、");
+}
+/* 同じ担当を続けた日数（今日を含む見込み） */
+function streakFor(mId, aId){
+  const s = (S.streak || {})[mId];
+  return (s && s.a === aId && s.day === S.day - 1) ? s.n + 1 : 1;
+}
+/* 1つの担当の効果の内訳 */
+function gainFor(a, m){
+  const cond = todayCond();
+  const spec = (m.specialty === a.id) ? DATA.specialtyBonus : 0;
+  const condMod = (cond && cond.mods && cond.mods[a.id]) || 0;
+  const n = streakFor(m.id, a.id);
+  let fam = 0;
+  if(spec){
+    if(n >= FT.tiredFromSpecialist) fam = -FT.tiredPenalty * (n - FT.tiredFromSpecialist + 1);
+    else if(n >= FT.familiarFrom) fam = FT.familiarBonus;
+  } else if(n >= FT.tiredFromOther) fam = -FT.tiredPenalty * (n - FT.tiredFromOther + 1);
+  return { total: Math.max(0, a.gain + spec + condMod + fam), spec: spec, condMod: condMod, fam: fam, n: n };
 }
 const GENERIC_LINES = [
   { member:"ume", text:"いつもの朝だ。……いつも通りでいられるのが、一番の備えだよ。" },
@@ -541,8 +653,9 @@ function buildSlots(){
     systems.forEach(sys => {
       aOpts += '<optgroup label="' + sys + '">';
       DATA.actions.filter(a => a.system === sys).forEach(a => {
+        const cm = (todayCond() && todayCond().mods && todayCond().mods[a.id]) || 0;
         aOpts += '<option value="' + a.id + '"' + (defaults[i][0] === a.id ? " selected" : "") + '>' +
-          a.name + "（" + STAT_NAMES[a.stat] + " +" + a.gain + (a.stat2 ? "、" + STAT_NAMES[a.stat2] + " +" + a.gain2 : "") + "）</option>";
+          a.name + "（" + STAT_NAMES[a.stat] + " +" + (a.gain + cm) + (a.stat2 ? "、" + STAT_NAMES[a.stat2] + " +" + a.gain2 : "") + (cm ? (cm > 0 ? "・今日↑" : "・今日↓") : "") + "）</option>";
       });
       aOpts += "</optgroup>";
     });
@@ -557,15 +670,43 @@ function buildSlots(){
     $("action-" + i).addEventListener("change", refreshSpec);
     $("member-" + i).addEventListener("change", refreshSpec);
   }
+  buildTrump();
   refreshSpec();
   $("member-notes").innerHTML = DATA.members.map(m =>
     "<b>" + m.name + "</b>（" + m.role + "）：" + m.note + " 得手は「" + actionById(m.specialty).name + "」。").join("<br>");
 }
+function gainMarks(g){
+  const t = [];
+  if(g.spec) t.push("得手 +" + g.spec);
+  if(g.condMod) t.push("今日 " + (g.condMod > 0 ? "+" : "−") + Math.abs(g.condMod));
+  if(g.fam > 0) t.push("慣れ +" + g.fam);
+  if(g.fam < 0) t.push("疲れ −" + Math.abs(g.fam));
+  return t;
+}
 function refreshSpec(){
+  const parts = [];
   for(let i = 0; i < EP.actionsPerDay; i++){
-    const a = $("action-" + i).value, m = memberById($("member-" + i).value);
-    $("spec-" + i).textContent = (m.specialty === a) ? "得手 ＋" + DATA.specialtyBonus : "";
+    const a = actionById($("action-" + i).value), m = memberById($("member-" + i).value);
+    const g = gainFor(a, m);
+    const marks = gainMarks(g);
+    $("spec-" + i).textContent = marks.join("・") + (g.n > 1 ? "（" + g.n + "日続けて）" : "");
+    const cls = g.fam < 0 ? "tired" : (g.fam > 0 ? "fam" : "");
+    parts.push("<b>" + a.name + "</b>・" + m.name + " " + STAT_NAMES[a.stat] + " +" + g.total +
+      (g.fam ? ' <span class="' + cls + '">' + (g.fam > 0 ? "慣れ" : "疲れ") + "</span>" : ""));
   }
+  const tv = $("trump-sel") ? $("trump-sel").value : "";
+  const tr = tv ? TR.list.find(t => t.id === tv) : null;
+  const left = TR.uses - (S.trumpsUsed || []).length;
+  $("alloc-summary").innerHTML = "今日の配分：" + parts.join("／") +
+    "<br>切り札：" + (tr ? "<b>" + tr.name + "</b>を使う" : "使わない") + "（残り" + left + "回）";
+}
+function buildTrump(){
+  const used = S.trumpsUsed || [];
+  const left = TR.uses - used.length;
+  $("trump-left").textContent = "残り" + left + "回";
+  $("trump-sel").innerHTML = '<option value="">使わない</option>' + TR.list.map(t =>
+    '<option value="' + t.id + '"' + ((used.includes(t.id) || left <= 0) ? " disabled" : "") + ">" + t.name + "（" + t.note + "）" + (used.includes(t.id) ? "・使用済み" : "") + "</option>").join("");
+  $("trump-sel").value = "";
 }
 function renderLog(){
   if(!S.log.length){ $("log-list").innerHTML = '<p class="dim">まだ記録はありません。</p>'; return; }
@@ -591,6 +732,23 @@ function renderGame(){
   else $("notice-box").textContent = "退治の日まで、あと" + (EP.days - S.day + 1) + "日。村では今日も、鬼の話が語られている。";
   const line = pickLine();
   $("member-line").innerHTML = "<b>" + memberById(line.member).name + "</b>：" + line.text;
+  const cond = todayCond();
+  if(cond){
+    const mods = Object.keys(cond.mods || {}).map(k => actionById(k).name + " " + (cond.mods[k] > 0 ? "+" : "−") + Math.abs(cond.mods[k]));
+    if(cond.bonus) mods.push(fxText(cond.bonus));
+    if(cond.distortMod) mods.push("噂が歪む確率 " + (cond.distortMod > 0 ? "+" : "−") + Math.abs(cond.distortMod) + "％");
+    $("cond-note").style.display = "block";
+    $("cond-note").innerHTML = "<b>今日の様子：" + cond.name + "</b> ― " + cond.text + '<br><span class="cn-mods">' + mods.join("、") + "</span>";
+  } else $("cond-note").style.display = "none";
+  const vg = S.dayState.village;
+  if(vg){
+    $("village-card").style.display = "block";
+    const im = $("village-img"); im.style.display = ""; im.src = vg.image;
+    $("village-title").textContent = "川向こうの村では ―「" + vg.title + "」";
+    $("village-text").textContent = vg.text;
+    $("village-fx").textContent = fxText(vg.fx) ? "（" + fxText(vg.fx) + "）" : "（数字の変化はなし）";
+  } else $("village-card").style.display = "none";
+  $("btn-batch").style.display = (S.day < EP.days) ? "block" : "none";
   const sick = S.dayState.sick;
   if(sick){
     $("crisis-note").style.display = "block";
@@ -614,7 +772,7 @@ function pickEvent(){
   S.usedEvents.push(ev.id);
   return ev;
 }
-function resolveDay(){
+function resolveDay(days){
   const picks = [];
   const usedMembers = new Set();
   for(let i = 0; i < EP.actionsPerDay; i++){
@@ -628,44 +786,83 @@ function resolveDay(){
     usedMembers.add(mId);
     picks.push({a: actionById(aId), m: memberById(mId)});
   }
+  S.batch = { left: days || 1, entries: [], deltas: {} };
+  runDay(picks);
+}
+function runDay(picks){
   const deltas = {};
   const add = (k, v) => { S.stats[k] = clamp(S.stats[k] + v); deltas[k] = (deltas[k] || 0) + v; };
   S.alloc = picks.map(p => [p.a.id, p.m.id]);
-  picks.forEach(p => {
-    const bonus = (p.m.specialty === p.a.id) ? DATA.specialtyBonus : 0;
-    add(p.a.stat, p.a.gain + bonus);
+  const gains = picks.map(p => gainFor(p.a, p.m));
+  picks.forEach((p, i) => {
+    add(p.a.stat, gains[i].total);
     if(p.a.stat2) add(p.a.stat2, p.a.gain2);
   });
+  const ns = {};
+  picks.forEach((p, i) => { ns[p.m.id] = { a: p.a.id, n: gains[i].n, day: S.day }; });
+  S.streak = ns;
+  const cond = todayCond();
+  if(cond && cond.bonus) Object.keys(cond.bonus).forEach(k => add(k, cond.bonus[k]));
+  let trumpName = null;
+  const tv = $("trump-sel").value;
+  if(tv && (S.trumpsUsed || []).length < TR.uses && !(S.trumpsUsed || []).includes(tv)){
+    const t = TR.list.find(x => x.id === tv);
+    Object.keys(t.fx).forEach(k => add(k, t.fx[k]));
+    S.trumpsUsed = (S.trumpsUsed || []).concat([tv]);
+    trumpName = t.name;
+    $("trump-sel").value = "";
+  }
   add("food", -D.foodCost);
   if(S.stats.food <= 0) add("bond", -D.foodEmptyBondLoss);
   add("cause", D.causeGrowth);
   const ev = (DATA.milestones && DATA.milestones[S.day]) || pickEvent();
   if(ev.choices && ev.choices.length){
-    S.pending = { evId: ev.id, deltas: deltas };
+    S.pending = { evId: ev.id, deltas: deltas, trump: trumpName };
     save();
     renderChoice();
     show("scr-choice");
     return;
   }
-  finishDay(ev, null, deltas);
+  finishDay(ev, null, deltas, trumpName);
 }
-function finishDay(ev, choice, deltas){
+/* まとめて過ごす日に、そのまま次の日へ進めてよいか */
+function canAutoContinue(){
+  if(S.day > EP.days) return false;
+  ensureDayState();
+  if(S.dayState.village) return false;
+  if(S.dayState.sick && (S.alloc || []).some(p => p[1] === S.dayState.sick)) return false;
+  return true;
+}
+function finishDay(ev, choice, deltas, trumpName){
   const add = (k, v) => { if(!(k in S.stats)) return; S.stats[k] = clamp(S.stats[k] + v); deltas[k] = (deltas[k] || 0) + v; };
   if(ev.effects) Object.keys(ev.effects).forEach(k => add(k, ev.effects[k]));
   if(choice && choice.fx) Object.keys(choice.fx).forEach(k => add(k, choice.fx[k]));
   if(choice && choice.setFlag){ S.flags = S.flags || {}; S.flags[choice.setFlag] = S.day; }
-  const chance = Math.max(DZ.floor, DZ.base - S.stats.witness);
+  const cnd = todayCond();
+  const chance = Math.max(DZ.floor, Math.min(95, DZ.base - S.stats.witness + ((cnd && cnd.distortMod) || 0)));
   const distorted = (choice && choice.distort === "never") ? false : ((Math.random() * 100) < chance);
   if(distorted){
     add("rumor", DZ.rumorDistorted); add("cause", DZ.causeDistorted);
     if(choice && choice.fxDistorted) Object.keys(choice.fxDistorted).forEach(k => add(k, choice.fxDistorted[k]));
   }
   else { add("rumor", DZ.rumorTrue); add("cause", DZ.causeTrue); add("witness", 1); }
-  const entry = { day:S.day, title:ev.title, fact:ev.fact, heard: distorted ? ev.heardDistorted : ev.heardTrue, distorted:distorted, choice: choice ? choice.label : null };
+  const entry = { day:S.day, title:ev.title, fact:ev.fact, heard: distorted ? ev.heardDistorted : ev.heardTrue, distorted:distorted, choice: choice ? choice.label : null, trump: trumpName || null };
   S.log.push(entry);
-  S.last = { entry:entry, deltas:deltas, chance:chance };
   S.pending = null;
   S.day += 1;
+  const B = S.batch || { left: 1, entries: [], deltas: {} };
+  B.entries.push(entry);
+  Object.keys(deltas).forEach(k => { B.deltas[k] = (B.deltas[k] || 0) + deltas[k]; });
+  B.left -= 1;
+  B.chance = chance;
+  S.batch = B;
+  if(B.left > 0 && !choice && canAutoContinue()){
+    save();
+    runDay(S.alloc.map(p => ({ a: actionById(p[0]), m: memberById(p[1]) })));
+    return;
+  }
+  S.last = { entries: B.entries, entry: entry, deltas: B.deltas, chance: chance };
+  S.batch = null;
   save();
   renderResult();
   show("scr-result");
@@ -686,7 +883,7 @@ function renderChoice(){
     b.innerHTML = c.label + '<span class="c-note">' + c.note + "</span>";
     b.addEventListener("click", () => {
       const ev2 = eventById(S.pending.evId);
-      finishDay(ev2, ev2.choices[i], S.pending.deltas);
+      finishDay(ev2, ev2.choices[i], S.pending.deltas, S.pending.trump);
     });
     box.appendChild(b);
   });
@@ -703,18 +900,28 @@ function applyPreset(name){
 }
 function renderResult(){
   const e = S.last.entry, d = S.last.deltas;
+  const ents = S.last.entries || [e];
+  if(ents.length > 1){
+    $("result-multi").style.display = "block";
+    $("result-multi-title").textContent = ents[0].day + "日目〜" + e.day + "日目（" + ents.length + "日間）をまとめて過ごした";
+    $("result-multi-list").innerHTML = ents.slice(0, -1).map(x =>
+      '<div class="log-item"><span class="log-day">' + x.day + '日目「' + x.title + '」</span>' +
+      '<span class="badge ' + (x.distorted ? "dist" : "true") + '">' + (x.distorted ? "歪んで伝わった" : "そのまま伝わった") + "</span><br>" +
+      "伝聞：" + x.heard + (x.trump ? "<br>切り札：「" + x.trump + "」" : "") + "</div>").join("");
+  } else $("result-multi").style.display = "none";
+  const tr = ents.map(x => x.trump).filter(Boolean);
   $("scene-result").src = sceneFor(e.day);
   $("result-day").textContent = e.day + "日目 ― " + e.title;
   $("result-event-title").textContent = "今日の出来事「" + e.title + "」";
   $("result-fact").textContent = e.fact;
   $("result-heard").textContent = e.heard;
-  $("result-choice").textContent = e.choice ? "対応：「" + e.choice + "」を選んだ。" : "";
+  $("result-choice").textContent = (tr.length ? "切り札「" + tr.join("」「") + "」を使った。" : "") + (e.choice ? "対応：「" + e.choice + "」を選んだ。" : "");
   const badge = $("result-badge");
   badge.textContent = e.distorted ? "歪んで伝わった" : "そのまま伝わった";
   badge.className = "badge " + (e.distorted ? "dist" : "true");
-  const parts = Object.keys(d).filter(k => d[k] !== 0).map(k =>
+  const parts = Object.keys(d).filter(k => d[k] !== 0 && STAT_NAMES[k]).map(k =>
     STAT_NAMES[k] + " <b>" + (d[k] > 0 ? "+" : "") + d[k] + "</b>");
-  $("result-delta").innerHTML = "変化：" + parts.join("　") +
+  $("result-delta").innerHTML = (ents.length > 1 ? ents.length + "日間の" : "") + "変化：" + parts.join("　") +
     (e.distorted ? "<br>噂が歪む確率は " + S.last.chance + "％ でした。目撃者が増えると下がります。" : "<br>実態を見た村人が、目撃者として残りました。");
   $("btn-nextday").textContent = (S.day > EP.days) ? "退治の日へ" : "次の日へ";
 }
@@ -771,6 +978,9 @@ function revealNextJudge(){
 function renderEnding(){
   const r = computeEnding(), st = S.stats;
   S.endingId = r.ending.id; save();
+  const seen = seenEndings();
+  if(!seen.includes(r.ending.id)){ seen.push(r.ending.id); try{ localStorage.setItem(ENDINGS_KEY, JSON.stringify(seen)); }catch(e){} }
+  $("ending-gallery-note").textContent = "結末図鑑に記録しました（" + seen.length + "／" + DATA.endings.length + "）";
   $("ending-name").textContent = r.ending.name;
   $("ending-text").textContent = r.ending.text;
   $("ending-note").textContent = r.note;
@@ -778,6 +988,15 @@ function renderEnding(){
   $("legend-new").textContent = r.legendText;
   $("ending-stats").innerHTML = STAT_DEFS.concat(THREAT_DEFS).map(d => STAT_NAMES[d.k] + " <b>" + st[d.k] + "</b>").join("　") +
     "<br>歪んで伝わった出来事：" + S.log.filter(e => e.distorted).length + "件／" + S.log.length + "件";
+}
+
+function seenEndings(){ try{ return JSON.parse(localStorage.getItem(ENDINGS_KEY) || "[]"); }catch(e){ return []; } }
+function renderGallery(){
+  const seen = seenEndings();
+  $("gal-count").textContent = seen.length + "／" + DATA.endings.length;
+  $("gal-list").innerHTML = DATA.endings.map(en => seen.includes(en.id)
+    ? '<div class="gal-item"><div class="gal-name">' + en.name + '</div><div class="small">' + en.text + '</div><div class="dim">条件：' + en.condition + "</div></div>"
+    : '<div class="gal-item gal-lock"><div class="gal-name">？？？</div><div class="small">手がかり：' + en.hint + "</div></div>").join("");
 }
 
 /* ============ BGM（FM音源・多重レイヤー） ============ */
@@ -884,8 +1103,12 @@ $("btn-continue").addEventListener("click", () => {
 });
 $("btn-select-back").addEventListener("click", () => show("scr-title"));
 $("btn-ep-momotaro").addEventListener("click", () => { newGame(); renderGame(); show("scr-game"); });
-$("btn-endday").addEventListener("click", resolveDay);
-$("btn-endday-quick").addEventListener("click", resolveDay);
+$("btn-endday").addEventListener("click", () => resolveDay(1));
+$("btn-endday-quick").addEventListener("click", () => resolveDay(1));
+$("btn-batch").addEventListener("click", () => resolveDay(3));
+$("trump-sel").addEventListener("change", refreshSpec);
+$("btn-title-gallery").addEventListener("click", () => { renderGallery(); show("scr-gallery"); });
+$("btn-gallery-back").addEventListener("click", () => show("scr-title"));
 $("btn-alloc-toggle").addEventListener("click", () => setAllocOpen($("alloc-card").style.display === "none"));
 document.querySelectorAll("[data-preset]").forEach(b => b.addEventListener("click", () => applyPreset(b.dataset.preset)));
 $("btn-nextday").addEventListener("click", () => {
