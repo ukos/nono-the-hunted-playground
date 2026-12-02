@@ -188,7 +188,7 @@ select:last-child{margin-bottom:0}
     <button id="btn-continue" style="display:none">つづきから</button>
     <button class="ghost" id="btn-title-gallery">結末図鑑</button>
     <div class="btn-row"><button class="ghost" id="btn-title-bgm">BGM： オン／オフ</button><button class="ghost" id="btn-title-help">遊び方</button></div>
-    <p class="version-label">ver. 1.9.0</p>
+    <p class="version-label">ver. 1.9.1</p>
   </div>
 
   <!-- 話の選択 -->
@@ -267,7 +267,7 @@ select:last-child{margin-bottom:0}
   <!-- ゲーム -->
   <div class="screen" id="scr-game">
     <div class="top-bar">
-      <span class="small" style="font-weight:700;color:var(--text)">桃太郎編 ― 鬼ヶ島の集落</span>
+      <span class="small" id="ep-title-label" style="font-weight:700;color:var(--text)">桃太郎編 ― 鬼ヶ島の集落</span>
       <span style="display:flex;gap:8px"><button class="mini-btn" id="btn-bgm">BGM： オン</button><button class="mini-btn" id="btn-help">遊び方</button></span>
     </div>
     <div class="ep-head">
@@ -710,6 +710,7 @@ function setAllocOpen(open){
 function renderGame(){
   ensureDayState();
   setAllocOpen(false);
+  $("ep-title-label").textContent = EP.title + " ― " + EP.subtitle;
   $("scene-game").src = sceneFor(S.day);
   $("day-label").textContent = S.day + "日目";
   $("days-left").textContent = "退治まで あと" + (EP.days - S.day + 1) + "日";
@@ -730,7 +731,7 @@ function renderGame(){
   const vg = S.dayState.village;
   if(vg){
     $("village-card").style.display = "block";
-    const im = $("village-img"); im.style.display = ""; im.src = vg.image;
+    const im = $("village-img"); if(vg.image === sceneFor(S.day)){ im.style.display = "none"; im.removeAttribute("src"); } else { im.style.display = ""; im.src = vg.image; }
     $("village-title").textContent = "川向こうの村では ―「" + vg.title + "」";
     $("village-text").textContent = vg.text;
     $("village-fx").textContent = fxText(vg.fx) ? "（" + fxText(vg.fx) + "）" : "（数字の変化はなし）";
