@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>THE HUNTED — The Other Side of the Tale</title>
 <meta name="description" content="狩られる側の物語。退治まで30日、集落の暮らしをどう使うか。">
 <link rel="icon" type="image/png" sizes="32x32" href="the-hunted-icon-32.png">
@@ -173,6 +173,8 @@ select:last-child{margin-bottom:0}
 .member-note{font-size:12px;color:var(--dim);line-height:1.6}
 .top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .mini-btn{width:auto;padding:7px 12px;font-size:13px;margin:0}
+html,body{touch-action:manipulation}
+#scr-title button,#scr-ending button{text-align:center}
 </style>
 </head>
 <body>
@@ -187,8 +189,8 @@ select:last-child{margin-bottom:0}
     <button class="primary" id="btn-start">はじめる</button>
     <button id="btn-continue" style="display:none">つづきから</button>
     <button class="ghost" id="btn-title-gallery">結末図鑑</button>
-    <div class="btn-row"><button class="ghost" id="btn-title-bgm">BGM： オン／オフ</button><button class="ghost" id="btn-title-help">遊び方</button></div>
-    <p class="version-label">ver. 1.9.1</p>
+    <div class="btn-row"><button class="ghost" id="btn-title-bgm">BGM： オン</button><button class="ghost" id="btn-title-help">遊び方</button></div>
+    <p class="version-label">ver. 1.9.2</p>
   </div>
 
   <!-- 話の選択 -->
@@ -429,6 +431,7 @@ select:last-child{margin-bottom:0}
     </div>
     <button class="primary" id="btn-again">もう一度はじめる</button>
     <button class="ghost" id="btn-ending-title">タイトルへ</button>
+    <button class="ghost" id="btn-ending-episodes">他の話を選ぶ</button>
   </div>
 
 </div>
@@ -849,7 +852,7 @@ function finishDay(ev, choice, deltas, trumpName){
     runDay(S.alloc.map(p => ({ a: actionById(p[0]), m: memberById(p[1]) })));
     return;
   }
-  S.last = { entries: B.entries, entry: entry, deltas: B.deltas, chance: chance };
+  S.last = { entries: B.entries, entry: entry, deltas: B.deltas, chance: chance }; S.resultSeen = false;
   S.batch = null;
   save();
   renderResult();
@@ -1070,7 +1073,7 @@ const BGM = (() => {
 function refreshBgmLabels(){
   const t = BGM.isOn() ? "BGM： オン" : "BGM： オフ";
   $("btn-bgm").textContent = t;
-  $("btn-title-bgm").textContent = t + "／オフ切替";
+  $("btn-title-bgm").textContent = t;
 }
 
 /* ============ 画面遷移 ============ */
@@ -1101,7 +1104,7 @@ $("btn-continue").addEventListener("click", () => {
   if(S.endingId){ renderEnding(); show("scr-ending"); }
   else if(S.pending){ renderChoice(); show("scr-choice"); }
   else if(S.day > EP.days){ renderJudgment(); show("scr-judgment"); }
-  else if(S.last && S.log.length && S.log[S.log.length - 1].day === S.day - 1){ renderResult(); show("scr-result"); }
+  else if(S.last && !S.resultSeen && S.log.length && S.log[S.log.length - 1].day === S.day - 1){ renderResult(); show("scr-result"); }
   else { renderGame(); show("scr-game"); }
 });
 $("btn-select-back").addEventListener("click", () => show("scr-title"));
@@ -1114,12 +1117,14 @@ $("btn-gallery-back").addEventListener("click", () => show("scr-title"));
 $("btn-alloc-toggle").addEventListener("click", () => setAllocOpen($("alloc-card").style.display === "none"));
 document.querySelectorAll("[data-preset]").forEach(b => b.addEventListener("click", () => applyPreset(b.dataset.preset)));
 $("btn-nextday").addEventListener("click", () => {
+  S.resultSeen = true; save();
   if(S.day > EP.days){ renderJudgment(); show("scr-judgment"); }
   else { renderGame(); show("scr-game"); }
 });
 $("btn-judge-next").addEventListener("click", revealNextJudge);
 $("btn-to-ending").addEventListener("click", () => { renderEnding(); show("scr-ending"); });
 $("btn-again").addEventListener("click", () => { clearSave(); newGame(); renderGame(); show("scr-game"); });
+$("btn-ending-episodes").addEventListener("click", () => { BGM.start(); renderEpList(); show("scr-select"); });
 $("btn-ending-title").addEventListener("click", () => { clearSave(); S = null; syncTitle(); show("scr-title"); });
 $("btn-quit").addEventListener("click", () => { syncTitle(); show("scr-title"); });
 $("btn-bgm").addEventListener("click", () => { BGM.start(); BGM.toggle(); refreshBgmLabels(); });
