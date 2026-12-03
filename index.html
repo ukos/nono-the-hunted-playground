@@ -64,10 +64,7 @@ button.ghost{background:transparent}
 .gal-item{border-top:1px solid var(--line);padding:10px 2px;font-size:13px;line-height:1.75}
 .gal-item:first-child{border-top:none}
 .gal-name{font-size:15px;font-weight:700}
-.gal-head{cursor:pointer}
 .gal-arrow{float:right;color:var(--muted);display:inline-block;transition:transform .15s}
-.gal-acc.open .gal-arrow{transform:rotate(90deg)}
-.gal-body{margin-top:6px;font-size:13px;line-height:1.75}
 .gal-group{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
 .gal-group:first-child{border-top:none;margin-top:0;padding-top:0}
 .gal-ep{font-weight:700;font-size:16px;margin:0 0 2px}
@@ -199,7 +196,7 @@ html,body{touch-action:manipulation}
     <button id="btn-continue" style="display:none">つづきから</button>
     <button class="ghost" id="btn-title-gallery">結末図鑑</button>
     <div class="btn-row"><button class="ghost" id="btn-title-bgm">BGM： オン</button><button class="ghost" id="btn-title-help">遊び方</button></div>
-    <p class="version-label">ver. 1.9.5</p>
+    <p class="version-label">ver. 1.9.6</p>
   </div>
 
   <!-- 話の選択 -->
@@ -1006,7 +1003,7 @@ function renderGallery(){
     totalSeen += seen.length; total += d.endings.length;
     html += '<div class="gal-group"><div class="gal-ep gal-ep-head">' + d.episode.title + " ― " + d.episode.subtitle + '<span class="gal-arrow">▸</span></div><div class="gal-ep-body" style="display:none">';
     html += d.endings.map(en => seen.includes(en.id)
-      ? '<div class="gal-item gal-acc"><div class="gal-head"><span class="gal-name">' + en.name + '</span><span class="gal-arrow">▸</span><div class="dim">条件：' + en.condition + '</div></div><div class="gal-body" style="display:none">' + en.text + "</div></div>"
+      ? '<div class="gal-item"><div class="gal-name">' + en.name + '</div><div class="small">' + en.text + '</div><div class="dim">条件：' + en.condition + "</div></div>"
       : '<div class="gal-item gal-lock"><div class="gal-name">？？？</div><div class="small">手がかり：' + en.hint + "</div></div>").join("");
     html += "</div></div>";
   });
@@ -1149,11 +1146,6 @@ $("gal-list").addEventListener("click", e => {
     group.querySelector(".gal-ep-body").style.display = open ? "block" : "none";
     return;
   }
-  const head = e.target.closest(".gal-head");
-  if(!head) return;
-  const item = head.parentElement;
-  const open = item.classList.toggle("open");
-  item.querySelector(".gal-body").style.display = open ? "block" : "none";
 });
 $("btn-gallery-back").addEventListener("click", () => show("scr-title"));
 $("btn-alloc-toggle").addEventListener("click", () => setAllocOpen($("alloc-card").style.display === "none"));
