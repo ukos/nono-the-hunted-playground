@@ -64,6 +64,9 @@ button.ghost{background:transparent}
 .gal-item{border-top:1px solid var(--line);padding:10px 2px;font-size:13px;line-height:1.75}
 .gal-item:first-child{border-top:none}
 .gal-name{font-size:15px;font-weight:700}
+.gal-ep{font-weight:700;font-size:16px;margin:18px 0 2px;padding-top:14px;border-top:1px solid var(--line)}
+.gal-ep:first-child{margin-top:0;padding-top:0;border-top:none}
+.gal-ep-count{float:right;color:#e8b64c;font-size:14px}
 .gal-lock{color:var(--dim)}
 .member-line{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:10px 12px;font-size:13.5px;line-height:1.7;margin:0 0 12px}
 .help-img{width:100%;border-radius:10px;border:1px solid var(--line);display:block;margin:0 0 10px}
@@ -190,7 +193,7 @@ html,body{touch-action:manipulation}
     <button id="btn-continue" style="display:none">つづきから</button>
     <button class="ghost" id="btn-title-gallery">結末図鑑</button>
     <div class="btn-row"><button class="ghost" id="btn-title-bgm">BGM： オン</button><button class="ghost" id="btn-title-help">遊び方</button></div>
-    <p class="version-label">ver. 1.9.2</p>
+    <p class="version-label">ver. 1.9.3</p>
   </div>
 
   <!-- 話の選択 -->
@@ -978,12 +981,30 @@ function renderEnding(){
 
 function endingsKey(){ return ENDINGS_KEY + ":" + EP.id; }
 function seenEndings(){ try{ return JSON.parse(localStorage.getItem(endingsKey()) || "[]"); }catch(e){ return []; } }
+function seenEndingsFor(id){ try{ return JSON.parse(localStorage.getItem(ENDINGS_KEY + ":" + id) || "[]"); }catch(e){ return []; } }
+function migrateLegacyEndings(){
+  try{
+    const legacy = JSON.parse(localStorage.getItem(ENDINGS_KEY) || "[]");
+    if(Array.isArray(legacy) && legacy.length){
+      const key = ENDINGS_KEY + ":momotaro";
+      const cur = JSON.parse(localStorage.getItem(key) || "[]");
+      localStorage.setItem(key, JSON.stringify([...new Set([...cur, ...legacy])]));
+      localStorage.removeItem(ENDINGS_KEY);
+    }
+  }catch(e){}
+}
 function renderGallery(){
-  const seen = seenEndings();
-  $("gal-count").textContent = seen.length + "／" + DATA.endings.length;
-  $("gal-list").innerHTML = DATA.endings.map(en => seen.includes(en.id)
-    ? '<div class="gal-item"><div class="gal-name">' + en.name + '</div><div class="small">' + en.text + '</div><div class="dim">条件：' + en.condition + "</div></div>"
-    : '<div class="gal-item gal-lock"><div class="gal-name">？？？</div><div class="small">手がかり：' + en.hint + "</div></div>").join("");
+  let totalSeen = 0, total = 0, html = "";
+  EP_ORDER.map(id => EPISODES[id]).forEach(d => {
+    const seen = seenEndingsFor(d.episode.id);
+    totalSeen += seen.length; total += d.endings.length;
+    html += '<div class="gal-ep">' + d.episode.title + " ― " + d.episode.subtitle + '<span class="gal-ep-count">' + seen.length + "／" + d.endings.length + "</span></div>";
+    html += d.endings.map(en => seen.includes(en.id)
+      ? '<div class="gal-item"><div class="gal-name">' + en.name + '</div><div class="small">' + en.text + '</div><div class="dim">条件：' + en.condition + "</div></div>"
+      : '<div class="gal-item gal-lock"><div class="gal-name">？？？</div><div class="small">手がかり：' + en.hint + "</div></div>").join("");
+  });
+  $("gal-count").textContent = totalSeen + "／" + total;
+  $("gal-list").innerHTML = html;
 }
 
 /* ============ BGM（FM音源・多重レイヤー） ============ */
@@ -1138,6 +1159,7 @@ $("lightbox").addEventListener("click", () => $("lightbox").classList.remove("op
 $("btn-title-bgm").addEventListener("click", () => { BGM.start(); BGM.toggle(); refreshBgmLabels(); });
 function syncTitle(){
   $("btn-continue").style.display = loadSave() ? "block" : "none";
+  migrateLegacyEndings();
   refreshBgmLabels();
 }
 syncTitle();
