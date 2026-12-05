@@ -197,7 +197,7 @@ html,body{touch-action:manipulation}
     <button id="btn-continue" style="display:none">つづきから</button>
     <button class="ghost" id="btn-title-gallery">結末図鑑</button>
     <div class="btn-row"><button class="ghost" id="btn-title-bgm">BGM： オン</button><button class="ghost" id="btn-title-help">遊び方</button></div>
-    <p class="version-label">ver. 3.7</p>
+    <p class="version-label">ver. 3.8</p>
   </div>
 
   <!-- 話の選択 -->
@@ -1308,12 +1308,12 @@ $("btn-continue").addEventListener("click", () => {
   else if(S.last && !S.resultSeen && S.log.length && S.log[S.log.length - 1].day === S.day - 1){ renderResult(); show("scr-result"); }
   else { renderGame(); show("scr-game"); }
 });
-$("btn-select-back").addEventListener("click", () => show("scr-title"));
+$("btn-select-back").addEventListener("click", () => { BGM.start(); show("scr-title"); });
 $("btn-endday").addEventListener("click", () => resolveDay(1));
 $("btn-endday-quick").addEventListener("click", () => resolveDay(1));
 $("btn-batch").addEventListener("click", () => resolveDay(3));
 $("trump-sel").addEventListener("change", refreshSpec);
-$("btn-title-gallery").addEventListener("click", () => { renderGallery(); show("scr-gallery"); });
+$("btn-title-gallery").addEventListener("click", () => { BGM.start(); renderGallery(); show("scr-gallery"); });
 $("gal-list").addEventListener("click", e => {
   const epHead = e.target.closest(".gal-ep-head");
   if(epHead){
@@ -1323,7 +1323,7 @@ $("gal-list").addEventListener("click", e => {
     return;
   }
 });
-$("btn-gallery-back").addEventListener("click", () => show("scr-title"));
+$("btn-gallery-back").addEventListener("click", () => { BGM.start(); show("scr-title"); });
 $("btn-alloc-toggle").addEventListener("click", () => setAllocOpen($("alloc-card").style.display === "none"));
 document.querySelectorAll("[data-preset]").forEach(b => b.addEventListener("click", () => applyPreset(b.dataset.preset)));
 $("btn-nextday").addEventListener("click", () => {
@@ -1346,9 +1346,9 @@ function openHelp(from){
   else card.style.display = "none";
   show("scr-help");
 }
-$("btn-title-help").addEventListener("click", () => openHelp("scr-title"));
+$("btn-title-help").addEventListener("click", () => { BGM.start(); openHelp("scr-title"); });
 $("btn-help").addEventListener("click", () => openHelp("scr-game"));
-$("btn-help-back").addEventListener("click", () => show(helpReturn));
+$("btn-help-back").addEventListener("click", () => { BGM.start(); show(helpReturn); });
 $("help-poster").addEventListener("click", () => $("lightbox").classList.add("open"));
 $("lightbox").addEventListener("click", () => $("lightbox").classList.remove("open"));
 $("btn-title-bgm").addEventListener("click", () => { BGM.start(); BGM.toggle(); refreshBgmLabels(); });
