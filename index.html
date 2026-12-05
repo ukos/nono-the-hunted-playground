@@ -197,7 +197,7 @@ html,body{touch-action:manipulation}
     <button id="btn-continue" style="display:none">つづきから</button>
     <button class="ghost" id="btn-title-gallery">結末図鑑</button>
     <div class="btn-row"><button class="ghost" id="btn-title-bgm">BGM： オン</button><button class="ghost" id="btn-title-help">遊び方</button></div>
-    <p class="version-label">ver. 3.8</p>
+    <p class="version-label">ver. 3.9</p>
   </div>
 
   <!-- 話の選択 -->
@@ -1276,6 +1276,21 @@ function refreshBgmLabels(){
   $("btn-bgm").textContent = t;
   $("btn-title-bgm").textContent = t;
 }
+
+/* タイトル画面のBGM開始ゲート（全BGMタイトル共通仕様 2026-12-05）：
+   BGMオンのとき、タイトルでの最初のタップは場所を問わず音楽の開始だけに使い、
+   ボタンの動作も画面遷移もさせない。2回目のタップから通常動作。
+   BGMオフのときはゲートなし（1回目から通常動作）。BGMトグル自体は対象外。 */
+let bgmGateOpen = false;
+$("scr-title").addEventListener("click", e => {
+  if(bgmGateOpen) return;
+  if(e.target.closest("#btn-title-bgm")){ bgmGateOpen = true; return; }
+  if(!BGM.isOn()){ bgmGateOpen = true; return; }
+  BGM.start();
+  bgmGateOpen = true;
+  e.preventDefault();
+  e.stopPropagation();
+}, true);
 
 /* ============ 画面遷移 ============ */
 function renderEpList(){
